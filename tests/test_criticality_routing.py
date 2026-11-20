@@ -1,0 +1,80 @@
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+
+import networkx as nx
+
+
+MODULE_PATH = Path(__file__).resolve().parents[1] / "src" / "04_build_criticality.py"
+SPEC = importlib.util.spec_from_file_location("criticality_stage", MODULE_PATH)
+CRITICALITY = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(CRITICALITY)
+
+
+def _road(graph, start, end, seg_id, seconds):
+    graph.add_edge(
+        start,
+        end,
+        key=0,
+        seg_id=seg_id,
+        travel_time=seconds,
+        routing_weight=seconds,
+        name=seg_id,
+        highway="primary",
+        near_boundary=False,
+    )
+
+
+def _sweep(graph, start, end, checkpoint_path):
+    _, node_index, matrix, best, closure_arcs, metadata = CRITICALITY._build_routing_graph(graph)
+    demand = [{
+        "home": str(start),
+        "work": str(end),
+        "origin": node_index[start],
+        "destination": node_index[end],
+        "workers": 100.0,
+    }]
+    affected = CRITICALITY._baseline_routes(demand, matrix, best, metadata)
+    return CRITICALITY._run_closures(
+        sorted(metadata),
+        affected,
+        matrix,
+        closure_arcs,
+        metadata,
+        checkpoint_path,
+        "test",
+        25,
+    )
+
+
+class CriticalityRoutingTests(unittest.TestCase):
+    def test_closure_reroutes_and_scores_added_person_minutes(self):
+        graph = nx.MultiDiGraph()
+        _road(graph, 1, 2, "fast-1", 1)
+        _road(graph, 2, 4, "fast-2", 1)
+        _road(graph, 1, 3, "alt-1", 3)
+        _road(graph, 3, 4, "alt-2", 3)
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            results = _sweep(graph, 1, 4, Path(temp_dir) / "checkpoint.csv")
+
+        self.assertAlmostEqual(results["fast-1"]["baseline_volume"], 100)
+        self.assertAlmostEqual(results["fast-1"]["added_person_minutes"], 100 * 4 / 60)
+        self.assertEqual(results["fast-1"]["stranded_workers"], 0)
+        self.assertAlmostEqual(results["alt-1"]["baseline_volume"], 0)
+        self.assertAlmostEqual(results["alt-1"]["added_person_minutes"], 0)
+
+    def test_closure_counts_unreachable_workers_as_stranded(self):
+        graph = nx.MultiDiGraph()
+        _road(graph, 1, 2, "only-road", 30)
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            results = _sweep(graph, 1, 2, Path(temp_dir) / "checkpoint.csv")
+
+        self.assertEqual(results["only-road"]["stranded_workers"], 100)
+        self.assertAlmostEqual(results["only-road"]["added_person_minutes"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

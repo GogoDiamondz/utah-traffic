@@ -1,0 +1,36 @@
+project: Utah County Road Criticality
+county_fips: '49049'
+lodes_year: 2023
+lodes_part: JT00
+lodes_description: All jobs, all earnings groups
+osm_download_date: 2026-11-20
+aadt_year: null
+buffer_m: 3000
+gateway_grouping_m: 2000
+boundary_flag_m: 5000
+snap_warning_m: 2000
+projected_crs: EPSG:26912
+overpass_url: https://overpass-api.de/api
+round_trip_factor: 1
+tie_perturbation_seconds: 0.01
+speeds_mph:
+  motorway: 65
+  trunk: 55
+  primary: 40
+  secondary: 35
+  tertiary: 30
+  link: 25
+paths:
+  od: data/raw/ut_od_main_JT00_2023.csv.gz
+  xwalk: data/raw/ut_xwalk.csv.gz
+  demand: data/interim/od_zones.csv
+  graph: data/interim/network.graphml
+  gateways: data/interim/gateways.json
+  boundary: data/interim/county_boundary.geojson
+  network_metadata: data/interim/network_metadata.json
+  geometry: data/processed/edge_geometry.geojson
+  criticality: data/processed/edge_criticality.csv
+  zone_snaps: data/interim/zone_snap_distances.csv
+  checkpoints: data/interim/closure_checkpoints
+  criticality_preview: data/interim/edge_criticality_preview.csv
+checkpoint_every_segments: 25

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.vscode/
+cache/
+data/interim/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# These are unused or duplicate root-level input files.
+/ut_od_main_JT03_2023.csv.gz
+/ut_xwalk.csv.gz
