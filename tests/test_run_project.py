@@ -23,4 +23,4 @@ class RunProjectTests(unittest.TestCase):
         if original_manifest.exists():
             with patch.object(RUN_PROJECT, "run", return_value=0) as runner:
                 self.assertEqual(RUN_PROJECT.run_checks(), 0)
-                self.assertEqual(runner.call_count, 3)
+                self.assertEqual(runner.call_count, 4)

@@ -68,4 +68,5 @@ The final-semester project portfolio and defense is due Friday, December 11, 202
 - The map/report surface should distinguish core segments from boundary-effect segments, surface saved evidence summaries, and preserve the mixed-provenance rebuild caveat.
 - A reproducibility manifest is technical evidence: it records hashes and environment state but does not validate external data or source provenance.
 - Use `python run_project.py check` as the final local package check; use `python run_project.py app` only to launch the demonstration interface.
+- The bounded-AI evidence and feedback/revision plan are technical support evidence, not student-authored portfolio conclusions.
 - Update this status section when a technical milestone, blocker, or verification result materially changes.

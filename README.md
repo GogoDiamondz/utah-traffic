@@ -107,3 +107,17 @@ Use the repository entry point for the final local reproducibility check or the 
 python run_project.py check
 python run_project.py app
 ```
+
+## Bounded AI and revision evidence
+
+The repository records the technical AI authorization boundary, observable git/test trace, evaluation
+cases, red-team findings, and stop conditions in `docs/bounded_ai_package.md`. The revision and
+feedback plan is in `docs/feedback_revision_plan.md`. Machine-readable evidence is generated with:
+
+```powershell
+python src/11_build_ai_evidence.py
+python src/11_build_ai_evidence.py --check
+```
+
+These artifacts document agent assistance and safeguards; they do not convert agent work into
+student verification or final portfolio defense.

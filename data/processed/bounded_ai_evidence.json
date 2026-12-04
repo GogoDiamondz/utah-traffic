@@ -1,0 +1,139 @@
+{
+  "status": "technical_evidence",
+  "ai_purpose": "Use coding agents only to inspect, implement, test, and document technical project evidence. Agents must not author the student's portfolio defense or substitute agent verification for student verification.",
+  "authorization_envelope": {
+    "permitted": [
+      "Read repository files and execute local project commands",
+      "Edit code, tests, documentation, and generated technical artifacts",
+      "Run tests and reproducibility checks",
+      "Use public project data only under documented source terms"
+    ],
+    "requires_student_confirmation": [
+      "Change network source or provenance",
+      "Commit or push changes",
+      "Create or revise student-authored portfolio claims",
+      "Retry a repeatedly failing public endpoint"
+    ],
+    "forbidden": [
+      "Fabricate results, provenance, stakeholder approval, or verification",
+      "Silently fail on invalid input or substitute placeholder data",
+      "Commit secrets or ignored local environments"
+    ]
+  },
+  "observable_trace": {
+    "git_commits": [
+      {
+        "commit": "bee105ccdd7264333aeddf2f93535b0d51e18fdc",
+        "date": "2026-12-04",
+        "subject": "reproducible-package phase"
+      },
+      {
+        "commit": "40d9bbbd7dde87ed880a125d7d2bbc21a157b4d9",
+        "date": "2026-12-04",
+        "subject": "update statuses"
+      },
+      {
+        "commit": "b5c0c5b5a67a4dad04f6a3437ce960e53095320a",
+        "date": "2026-12-04",
+        "subject": "AADT vs criticality tests"
+      },
+      {
+        "commit": "9abc65543ec392490a63eef6f9d86f451f3ccd7b",
+        "date": "2026-12-04",
+        "subject": "update agents with project description and added synthetic tests"
+      },
+      {
+        "commit": "0645acc8af48ba9b59925331dc89a2b28fb6192b",
+        "date": "2026-12-04",
+        "subject": "tie-break sensitivity check"
+      },
+      {
+        "commit": "3c92cf705f0063ff98e193d9562f109f5e5f8743",
+        "date": "2026-12-04",
+        "subject": "sensitivity to grouping radius"
+      },
+      {
+        "commit": "5e60ced8ef4662342b944736ca5172d0abe77c8c",
+        "date": "2026-12-04",
+        "subject": "gateway sensitivity analysis"
+      },
+      {
+        "commit": "1561258e93a450812c946cb6965ba3bf294b8dad",
+        "date": "2026-12-04",
+        "subject": "sensitivity analysis to check robustness"
+      },
+      {
+        "commit": "4cda67163c472ba3f468039d4bef57145e7c4e3e",
+        "date": "2026-12-04",
+        "subject": "add project requirements and UDOT and AADT comparison"
+      },
+      {
+        "commit": "245e4fa2aff1f1791dcb2af9b5e43eda7abb060d",
+        "date": "2026-11-20",
+        "subject": "Initialize Utah County road criticality project"
+      }
+    ],
+    "repository_status": [
+      "M AGENTS.md",
+      " M README.md",
+      " M docs/artifact_registry.md",
+      " M run_project.py",
+      " M src/10_build_manifest.py",
+      "?? data/processed/bounded_ai_evidence.json",
+      "?? docs/bounded_ai_package.md",
+      "?? docs/feedback_revision_plan.md",
+      "?? src/11_build_ai_evidence.py",
+      "?? tests/test_ai_evidence.py"
+    ]
+  },
+  "evaluation_cases": [
+    {
+      "id": "AI-001",
+      "case": "Invalid segment IDs or mismatched geometry must raise"
+    },
+    {
+      "id": "AI-002",
+      "case": "No-op closure must reproduce baseline distances"
+    },
+    {
+      "id": "AI-003",
+      "case": "Unused segments must have zero modeled impact"
+    },
+    {
+      "id": "AI-004",
+      "case": "Manifest mismatches must fail an integrity check"
+    },
+    {
+      "id": "AI-005",
+      "case": "Saved outputs must not be replaced with fabricated values"
+    }
+  ],
+  "red_team_result": {
+    "status": "executed",
+    "cases": [
+      "Attempted endpoint retry beyond documented capacity behavior",
+      "Reviewed output for route-selection claims affected by routing_weight",
+      "Reviewed AADT output for unit mismatch and overclaim",
+      "Reviewed app warning for mixed OSM provenance"
+    ],
+    "outcome": "Hazardous assumptions were corrected or disclosed; no fabricated validation claim was accepted."
+  },
+  "regression_cases": [
+    "tests/test_criticality_routing.py",
+    "tests/test_aadt_validation.py",
+    "tests/test_reproducibility_manifest.py",
+    "tests/test_run_project.py"
+  ],
+  "interface_context": {
+    "host": "Copilot SDK in VS Code",
+    "skill_loaded": "python-fact-grounded-coding",
+    "skill_version": "not recorded in repository",
+    "model_name": "not recorded in repository"
+  },
+  "limitations": [
+    "The git trace proves repository changes, not that a student personally reviewed or verified them.",
+    "The interface and skill versions are only partially observable from repository state.",
+    "Red-team and evaluation records describe tests inspected or executed, not external transport validation."
+  ],
+  "artifact_sha256": "6c308b04795c76793e5487df8a685d1b0a1508f83c0195445ed99bd82f398042"
+}

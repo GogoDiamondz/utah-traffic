@@ -19,6 +19,7 @@ TRACKED_ARTIFACTS = (
     "config.yaml",
     "requirements.txt",
     "run_project.py",
+    "src/11_build_ai_evidence.py",
     "AGENTS.md",
     "README.md",
     "app.py",
@@ -42,6 +43,9 @@ TRACKED_ARTIFACTS = (
     "data/processed/gateway_grouping_sensitivity/summary.json",
     "data/processed/tie_sensitivity/summary.json",
     "docs/artifact_registry.md",
+    "docs/bounded_ai_package.md",
+    "docs/feedback_revision_plan.md",
+    "data/processed/bounded_ai_evidence.json",
 )
 
 

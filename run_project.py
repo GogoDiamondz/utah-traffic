@@ -22,6 +22,7 @@ def run_checks() -> int:
         [PYTHON, "-m", "compileall", "-q", "app.py", "src", "tests"],
         [PYTHON, "-m", "pytest", "-q"],
         [PYTHON, "src/10_build_manifest.py", "--check"],
+        [PYTHON, "src/11_build_ai_evidence.py", "--check"],
     )
     if not manifest.exists():
         print("Reproducibility manifest is missing.")

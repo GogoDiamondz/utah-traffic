@@ -3,7 +3,7 @@
   "project": "Utah County Road Criticality",
   "generated_by": "src/10_build_manifest.py",
   "git": {
-    "commit": "40d9bbbd7dde87ed880a125d7d2bbc21a157b4d9",
+    "commit": "bee105ccdd7264333aeddf2f93535b0d51e18fdc",
     "branch": "main",
     "dirty": true
   },
@@ -92,20 +92,26 @@
     {
       "path": "run_project.py",
       "status": "present",
-      "sha256": "a8653df9670bb73ee782197e2cc31b1077fe8eb5f89c108c8a73348766d58ec0",
-      "size_bytes": 1617
+      "sha256": "75dc85219a5ab033977654ea73b6d198f926130cae2b5a4420da36cd19eef703",
+      "size_bytes": 1678
+    },
+    {
+      "path": "src/11_build_ai_evidence.py",
+      "status": "present",
+      "sha256": "24ea725e453897e828af6edb84bea50b18dafdc8cefc45c7dbdfcc61b8a9921b",
+      "size_bytes": 6159
     },
     {
       "path": "AGENTS.md",
       "status": "present",
-      "sha256": "f5e7b834ff65b0f7cfc32fac179c93a0f75bbc6a5d5cfaebca8138aa1e77ad82",
-      "size_bytes": 8760
+      "sha256": "5e02b16ae47ba9513669a35e84fe9d8576ec4e437563bfc16268a8e48d7d72c0",
+      "size_bytes": 8890
     },
     {
       "path": "README.md",
       "status": "present",
-      "sha256": "d8fb342cc83c4fb090779cc60dce37771bdaf25b131ee50de4de487a336fec17",
-      "size_bytes": 12797
+      "sha256": "1441005e3340685029c655fb6bc65418e1a5197da14df35d784668b9c4e8e6cf",
+      "size_bytes": 13373
     },
     {
       "path": "app.py",
@@ -230,8 +236,26 @@
     {
       "path": "docs/artifact_registry.md",
       "status": "present",
-      "sha256": "587f0690d122a2becce5d14480bf62c3780f740ad9ed13027626764368db48bc",
-      "size_bytes": 3777
+      "sha256": "2d2b60bf7825c06512567c03756e60cfeb2689558adb5df9750bbcefe4cfbc2f",
+      "size_bytes": 3908
+    },
+    {
+      "path": "docs/bounded_ai_package.md",
+      "status": "present",
+      "sha256": "6726b3430ad60125f545d5f06462f9b22451dbcddf70266ac1f9358e5b8bbe7d",
+      "size_bytes": 2450
+    },
+    {
+      "path": "docs/feedback_revision_plan.md",
+      "status": "present",
+      "sha256": "dad724efb1450bb9b71c26580dbac8b2950d25b7eba7250860bab0640f5c1f8e",
+      "size_bytes": 1872
+    },
+    {
+      "path": "data/processed/bounded_ai_evidence.json",
+      "status": "present",
+      "sha256": "803e72e61a3ab86def1fd08a1101c94c25b589136604825a2cce5da1ea9a9bc1",
+      "size_bytes": 5103
     }
   ],
   "limitations": [

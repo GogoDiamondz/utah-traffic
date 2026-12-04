@@ -16,6 +16,7 @@ demonstration. It is not the student-authored final portfolio.
 | SRC-009 | `src/09_tie_sensitivity.py` | Code | Implemented; provisional | AI-assisted implementation | Saved graph and stable segment IDs |
 | SRC-010 | `src/10_build_manifest.py` | Code | Implemented | AI-assisted implementation | Repository files and installed package metadata |
 | SRC-011 | `run_project.py` | Entry point | Implemented | AI-assisted implementation | Compile, tests, manifest check, Streamlit app |
+| SRC-012 | `src/11_build_ai_evidence.py` | Code | Implemented | AI-assisted implementation | Bounded-AI evidence and git trace |
 | DAT-001 | `data/raw/ut_od_main_JT00_2023.csv.gz` | Source data | Present | LODES source | Intended all-jobs OD input |
 | DAT-002 | `data/raw/ut_xwalk.csv.gz` | Source data | Present | Census crosswalk source | Tract/block mapping |
 | DAT-003 | `data/raw/udot_aadt_history_2023.xlsx` | Source data | Present | UDOT | AADT validation |
