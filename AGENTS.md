@@ -66,4 +66,6 @@ The final-semester project portfolio and defense is due Friday, December 11, 202
 - Do not claim that AADT validates closure criticality. AADT comparison is a rank-level screening comparison using different units and source dates.
 - AADT work is complete only with the rank results, tolerance sensitivity, generated plots, and an explicit hand-review status. A deterministic spot-check CSV identifies candidates but does not prove hand verification.
 - The map/report surface should distinguish core segments from boundary-effect segments, surface saved evidence summaries, and preserve the mixed-provenance rebuild caveat.
+- A reproducibility manifest is technical evidence: it records hashes and environment state but does not validate external data or source provenance.
+- Use `python run_project.py check` as the final local package check; use `python run_project.py app` only to launch the demonstration interface.
 - Update this status section when a technical milestone, blocker, or verification result materially changes.

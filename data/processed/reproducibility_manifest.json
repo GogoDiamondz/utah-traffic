@@ -1,0 +1,242 @@
+{
+  "status": "complete",
+  "project": "Utah County Road Criticality",
+  "generated_by": "src/10_build_manifest.py",
+  "git": {
+    "commit": "40d9bbbd7dde87ed880a125d7d2bbc21a157b4d9",
+    "branch": "main",
+    "dirty": true
+  },
+  "python": {
+    "executable": "C:\\Users\\Hannah\\Documents\\ds\\utah-traffic\\.venv\\Scripts\\python.exe",
+    "version": "3.13.15"
+  },
+  "config": "config.yaml",
+  "requirements": "requirements.txt",
+  "package_versions": {
+    "pandas": {
+      "pinned": "2.3.3",
+      "installed": "2.3.3",
+      "matches": true
+    },
+    "geopandas": {
+      "pinned": "1.1.1",
+      "installed": "1.1.1",
+      "matches": true
+    },
+    "osmnx": {
+      "pinned": "2.0.6",
+      "installed": "2.0.6",
+      "matches": true
+    },
+    "networkx": {
+      "pinned": "3.5",
+      "installed": "3.5",
+      "matches": true
+    },
+    "scipy": {
+      "pinned": "1.18.1",
+      "installed": "1.18.1",
+      "matches": true
+    },
+    "pyarrow": {
+      "pinned": "21.0.0",
+      "installed": "21.0.0",
+      "matches": true
+    },
+    "PyYAML": {
+      "pinned": "6.0.3",
+      "installed": "6.0.3",
+      "matches": true
+    },
+    "openpyxl": {
+      "pinned": "3.1.5",
+      "installed": "3.1.5",
+      "matches": true
+    },
+    "matplotlib": {
+      "pinned": "3.10.7",
+      "installed": "3.10.7",
+      "matches": true
+    },
+    "streamlit": {
+      "pinned": "1.51.0",
+      "installed": "1.51.0",
+      "matches": true
+    },
+    "folium": {
+      "pinned": "0.20.0",
+      "installed": "0.20.0",
+      "matches": true
+    },
+    "streamlit-folium": {
+      "pinned": "0.25.3",
+      "installed": "0.25.3",
+      "matches": true
+    }
+  },
+  "missing_expected_artifacts": [],
+  "artifacts": [
+    {
+      "path": "config.yaml",
+      "status": "present",
+      "sha256": "9858f2e53d9043b557ff90d624e4e720acd49357ed0004a1531d00ddd9f6790f",
+      "size_bytes": 1390
+    },
+    {
+      "path": "requirements.txt",
+      "status": "present",
+      "sha256": "58b1d04dc60da1c3d3fb4d7c70d0b3e530de7101465df98dd3d26f567f1e9b29",
+      "size_bytes": 195
+    },
+    {
+      "path": "run_project.py",
+      "status": "present",
+      "sha256": "a8653df9670bb73ee782197e2cc31b1077fe8eb5f89c108c8a73348766d58ec0",
+      "size_bytes": 1617
+    },
+    {
+      "path": "AGENTS.md",
+      "status": "present",
+      "sha256": "f5e7b834ff65b0f7cfc32fac179c93a0f75bbc6a5d5cfaebca8138aa1e77ad82",
+      "size_bytes": 8760
+    },
+    {
+      "path": "README.md",
+      "status": "present",
+      "sha256": "d8fb342cc83c4fb090779cc60dce37771bdaf25b131ee50de4de487a336fec17",
+      "size_bytes": 12797
+    },
+    {
+      "path": "app.py",
+      "status": "present",
+      "sha256": "7984b9f3adc81c6f38f2e53a0185a35230894d1329d670319ee750b9a7b68d5b",
+      "size_bytes": 15113
+    },
+    {
+      "path": "data/raw/utah_county_boundary_osm_2026-11-20.geojson",
+      "status": "present",
+      "sha256": "41865373f906e48a9e95b81af532bd103bb80438a9baa7a238639d6d933be838",
+      "size_bytes": 273269
+    },
+    {
+      "path": "data/raw/udot_aadt_history_2023.xlsx",
+      "status": "present",
+      "sha256": "72f62604582b8dd5081f51fc7f4345cbdb175922d703ed1c61a68ed89346e8ec",
+      "size_bytes": 2944346
+    },
+    {
+      "path": "data/raw/udot_routes_alrs_county_bbox_2026-12-04.json",
+      "status": "present",
+      "sha256": "5c84d3656301f960966abbe9b303872a18bf6be64f3bdfe05dc89336ed9437cc",
+      "size_bytes": 4159843
+    },
+    {
+      "path": "data/raw/ut_od_main_JT00_2023.csv.gz",
+      "status": "present",
+      "sha256": "f3b620592828e73ff866c3fa12ded8227369382df9a50dcd575f195c654091dc",
+      "size_bytes": 8388171
+    },
+    {
+      "path": "data/raw/ut_xwalk.csv.gz",
+      "status": "present",
+      "sha256": "2db7427f8ed4920c022e2d0fa7d47f4f86770cd0d9a04612b36c312519bddf5e",
+      "size_bytes": 1230948
+    },
+    {
+      "path": "data/interim/county_boundary.geojson",
+      "status": "present",
+      "sha256": "41865373f906e48a9e95b81af532bd103bb80438a9baa7a238639d6d933be838",
+      "size_bytes": 273269
+    },
+    {
+      "path": "data/interim/network.graphml",
+      "status": "present",
+      "sha256": "32b9f1facb1171df30471efd2f0025a6ca949b9ec071679404bccea021060c88",
+      "size_bytes": 8985185
+    },
+    {
+      "path": "data/interim/od_zones.csv",
+      "status": "present",
+      "sha256": "7c247c80d1cb53539419effaa015ae87e77ae5773d0bc0fbbc255c1930030440",
+      "size_bytes": 8574552
+    },
+    {
+      "path": "data/interim/gateways.json",
+      "status": "present",
+      "sha256": "3c02bad0b7969d5807859f1757d085bfccf1f06692b3378b9e5f942894c2f494",
+      "size_bytes": 2803
+    },
+    {
+      "path": "data/interim/zone_snap_distances.csv",
+      "status": "present",
+      "sha256": "c9e5563796c300c2f077a0eb5daa94f909b32b2b6e13a1cb835816dba1c0d0bd",
+      "size_bytes": 80973
+    },
+    {
+      "path": "data/processed/edge_geometry.geojson",
+      "status": "present",
+      "sha256": "b22507a84ea43a7bb908661ae77061f2d0d9365af744ed50668c12a76847111f",
+      "size_bytes": 4662828
+    },
+    {
+      "path": "data/processed/edge_criticality.csv",
+      "status": "present",
+      "sha256": "983a88ac4fc8fcc6fd56e0da7359ab8407deed3f78ac6df5da29554cf31b811b",
+      "size_bytes": 379299
+    },
+    {
+      "path": "data/processed/aadt_validation.csv",
+      "status": "present",
+      "sha256": "1ca8b78d26651011f43c5869128464f784502fff6218126c3a4ead582f44850f",
+      "size_bytes": 147093
+    },
+    {
+      "path": "data/processed/aadt_validation_summary.json",
+      "status": "present",
+      "sha256": "c3dd3f904cb79a0a7e158b226d802be2dc57e33bed3a1533c6c501b89d0b33d8",
+      "size_bytes": 10736
+    },
+    {
+      "path": "data/processed/aadt_validation_spot_check.csv",
+      "status": "present",
+      "sha256": "8dff2ca194dcedb0e948915bc6d34e147a7a767bf27a963a7303a7c174f32132",
+      "size_bytes": 3040
+    },
+    {
+      "path": "data/processed/speed_sensitivity/summary.json",
+      "status": "present",
+      "sha256": "e21f5cdb98a8e6903e5ce11e16bd52a71a7f01e865b37f9eb5353e7d427d6b87",
+      "size_bytes": 17898
+    },
+    {
+      "path": "data/processed/gateway_sensitivity/summary.json",
+      "status": "present",
+      "sha256": "4329b2d908d45933dece2892bf91f3f9d1be17ce9f951a566ca20014d60b6507",
+      "size_bytes": 12862
+    },
+    {
+      "path": "data/processed/gateway_grouping_sensitivity/summary.json",
+      "status": "present",
+      "sha256": "df35f6b3b83c0e782725894a6c0c51c89006f6b5988051322fdbd53b50269b04",
+      "size_bytes": 27146
+    },
+    {
+      "path": "data/processed/tie_sensitivity/summary.json",
+      "status": "present",
+      "sha256": "ce4454163604d61e7c830c3621081a6c8bd501b92e07cbc55944d32a83b73718",
+      "size_bytes": 26132
+    },
+    {
+      "path": "docs/artifact_registry.md",
+      "status": "present",
+      "sha256": "587f0690d122a2becce5d14480bf62c3780f740ad9ed13027626764368db48bc",
+      "size_bytes": 3777
+    }
+  ],
+  "limitations": [
+    "A saved manifest does not prove external source validity or student verification.",
+    "Missing local intermediate artifacts are expected for ignored cache/download state.",
+    "The existing processed network may retain the documented mixed-Overpass-endpoint provenance caveat."
+  ]
+}

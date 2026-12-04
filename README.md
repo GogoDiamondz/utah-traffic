@@ -89,3 +89,21 @@ This analysis models Utah County's road network down to tertiary roads. Resident
 ## Status
 
 Demand aggregation, road-network construction, closure analysis, the Streamlit map viewer, the provisional UDOT AADT comparison, and speed, gateway-assignment, gateway-grouping, and tie-break sensitivity analyses are implemented. The map now reports AADT/sensitivity evidence status without presenting it as external validation. Remaining work includes a fresh endpoint-isolated rebuild and any additional assumptions the student chooses to test. Current processed closure results need that rebuild before interpretation.
+
+## Reproducibility manifest
+
+Generate or refresh the hash-bearing package manifest with:
+
+```powershell
+python src/10_build_manifest.py
+python src/10_build_manifest.py --check
+```
+
+The manifest is written to `data/processed/reproducibility_manifest.json`. It records the git commit, branch, dirty state, Python version, pinned and installed packages, and SHA-256 hashes for available source and generated artifacts. The technical stable-identifier registry is in `docs/artifact_registry.md`.
+
+Use the repository entry point for the final local reproducibility check or the demonstration app:
+
+```powershell
+python run_project.py check
+python run_project.py app
+```
