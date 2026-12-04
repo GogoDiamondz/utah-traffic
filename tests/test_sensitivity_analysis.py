@@ -73,6 +73,8 @@ class SpeedSensitivityTests(unittest.TestCase):
             "added_person_minutes",
         )
 
+        self.assertEqual(comparison["top_20_overlap_count"], 19)
+        self.assertAlmostEqual(comparison["top_20_jaccard"], 19 / 21)
         self.assertEqual(comparison["top_25_overlap_count"], 24)
         self.assertAlmostEqual(comparison["top_25_jaccard"], 24 / 26)
         self.assertLess(comparison["spearman_rank_correlation"], 1.0)

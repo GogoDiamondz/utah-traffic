@@ -29,7 +29,7 @@ The current comparison produced 701 route sections intersecting the county. Spea
 
 Run `python src/06_sensitivity_analysis.py` to recompute all segment closures with assumed speeds for secondary, tertiary, and link roads set 20% lower and 20% higher than the configured values. Network topology, demand, gateways, and other settings are held fixed. The script compares added-person-minute and stranded-worker rankings with the current `edge_criticality.csv`, then writes per-scenario CSVs and a hash-bearing summary to `data/processed/speed_sensitivity/`. Use `--limit 20` only as a smoke test; limited previews are not full sensitivity results.
 
-On the current 4,278-segment network, added-person-minute ranks correlated 0.971 with the reference when the selected speeds were 20% lower and 0.969 when 20% higher; 23 and 24 of the reference top 25 remained in the top 25, respectively. Stranded-worker rankings had correlation 1.000 and all 25 top-ranked segments remained in both scenarios. This indicates stability to these specific speed changes, not that the assumed speeds or closure estimates are accurate.
+On the current 4,278-segment network, added-person-minute ranks correlated 0.971 with the reference when the selected speeds were 20% lower and 0.969 when 20% higher; 19/20 and 17/20 of the reference top 20 remained in the top 20 (23/25 and 24/25 for top 25), respectively. Stranded-worker rankings had correlation 1.000 and all 25 top-ranked segments remained in both scenarios. This indicates stability to these specific speed changes, not that the assumed speeds or closure estimates are accurate.
 
 These are assumption stress tests, not empirically calibrated speeds or validation of traffic conditions. The analysis uses the saved network and demand artifacts in `data/interim/`; the network provenance caveat above applies, and the required intermediate inputs are not included in the repository.
 
@@ -37,7 +37,7 @@ These are assumption stress tests, not empirically calibrated speeds or validati
 
 Run `python src/07_gateway_sensitivity.py` to compare current nearest-centroid assignment across 17 gateway groups with assignment to the nearest individual boundary-crossing representative, mapped back to the same 17 groups. This isolates the representative-point choice; it does not change the gateway grouping radius or network topology. Use `--limit 20` only as a smoke test.
 
-On the current demand table, 8,579 of 83,455 OD rows (25,602 of 400,969 workers) changed gateway assignment. Despite that, added-person-minute ranks correlated 0.9999 with the reference and all 25 top-ranked segments remained in the top 25; stranded-worker rankings were unchanged. The provisional results are in `data/processed/gateway_sensitivity/summary.json` and `nearest_crossing.csv`. This supports ranking stability to this specific assignment-point change, not the accuracy of gateway assignment or the model's impacts.
+On the current demand table, 8,579 of 83,455 OD rows (25,602 of 400,969 workers) changed gateway assignment. Despite that, added-person-minute ranks correlated 0.9999 with the reference and all 20 top-ranked segments remained in the top 20; stranded-worker rankings were unchanged. The provisional results are in `data/processed/gateway_sensitivity/summary.json` and `nearest_crossing.csv`. This supports ranking stability to this specific assignment-point change, not the accuracy of gateway assignment or the model's impacts.
 
 Like the speed analysis, this uses local intermediate inputs in `data/interim/`, which are not included in the repository. The network provenance caveat above still applies.
 
@@ -45,9 +45,17 @@ Like the speed analysis, this uses local intermediate inputs in `data/interim/`,
 
 Run `python src/08_gateway_grouping_sensitivity.py` to recluster the same 24 saved boundary crossings at 1 km and 4 km, compared with the configured 2 km radius. This rebuilds virtual gateway nodes and connectors for each scenario, then recomputes all segment closures. It does not download or refresh roads. Use `--limit 20` only as a smoke test.
 
-The 1 km scenario produced 18 groups, changed 8,782 OD rows (about 10%) and 21,690 workers (about 5%), and retained all 25 top added-person-minute segments; rank correlation was 0.995. The 4 km scenario produced 15 groups, changed 65,015 OD rows (about 78%) and 207,872 workers (about 52%); rank correlation was 0.988, but only 19 of the reference top 25 remained in the top 25. These stress-test radii are not calibrated recommendations. Results are in `data/processed/gateway_grouping_sensitivity/summary.json` and the per-radius CSVs.
+The 1 km scenario produced 18 groups, changed 8,782 OD rows (about 10%) and 21,690 workers (about 5%), and retained all 20 top added-person-minute segments; rank correlation was 0.995. The 4 km scenario produced 15 groups, changed 65,015 OD rows (about 78%) and 207,872 workers (about 52%); rank correlation was 0.988, with 16 of the reference top 20 retained (19/25 for top 25). These stress-test radii are not calibrated recommendations. Results are in `data/processed/gateway_grouping_sensitivity/summary.json` and the per-radius CSVs.
 
 The analysis reuses the saved network and demand intermediates, so its outputs remain provisional and depend on local files not included in the repository.
+
+## Tie-break sensitivity
+
+Run `python src/09_tie_sensitivity.py` to recompute all closures with deterministic segment-ID perturbations of 0.001 and 0.1 seconds, compared with the configured 0.01 seconds. The perturbation changes route selection only; reported travel times remain unperturbed. Use `--limit 20` only as a smoke test.
+
+Added-person-minute ranks correlated 1.000 with the reference at 0.001 seconds and 0.9998 at 0.1 seconds; all 20 top-ranked segments remained in both scenarios. Stranded-worker rankings were unchanged. These results suggest ranking stability to the tested tie-break magnitudes, not certainty in near-equal route choices or model accuracy. Results are in `data/processed/tie_sensitivity/summary.json` and the per-scenario CSVs.
+
+This analysis also uses the saved network and demand intermediates and inherits their provenance limitations.
 
 ## Processed outputs
 
@@ -70,4 +78,4 @@ This analysis models Utah County's road network down to tertiary roads. Resident
 
 ## Status
 
-Demand aggregation, road-network construction, closure analysis, the Streamlit map viewer, a provisional UDOT AADT comparison, and speed, gateway-assignment, and gateway-grouping sensitivity analyses are implemented. Sensitivity to other assumptions remains outstanding. Current processed closure results need a fresh endpoint-isolated rebuild before interpretation.
+Demand aggregation, road-network construction, closure analysis, the Streamlit map viewer, a provisional UDOT AADT comparison, and speed, gateway-assignment, gateway-grouping, and tie-break sensitivity analyses are implemented. Sensitivity to other assumptions remains outstanding. Current processed closure results need a fresh endpoint-isolated rebuild before interpretation.

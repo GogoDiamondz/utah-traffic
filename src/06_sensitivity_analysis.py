@@ -17,6 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SPEED_CLASSES = {"secondary", "tertiary", "link"}
 TOP_K = 25
+TOP_K_SIZES = (20, TOP_K)
 SCENARIOS = (
     ("minor_roads_20pct_slower", 0.8),
     ("minor_roads_20pct_faster", 1.2),
@@ -91,25 +92,27 @@ def _rank_comparison(reference: pd.DataFrame, scenario: pd.DataFrame, column: st
     else:
         rho = None
 
-    reference_top = set(
-        joined.sort_values(
-            [f"{column}_reference", "seg_id"], ascending=[False, True]
-        ).head(TOP_K).seg_id
-    )
-    scenario_top = set(
-        joined.sort_values(
-            [f"{column}_scenario", "seg_id"], ascending=[False, True]
-        ).head(TOP_K).seg_id
-    )
-    overlap = reference_top & scenario_top
-    union = reference_top | scenario_top
-    return {
-        "spearman_rank_correlation": rho,
-        "top_25_overlap_count": len(overlap),
-        "top_25_jaccard": len(overlap) / len(union) if union else None,
-        "reference_top_25_seg_ids": sorted(reference_top),
-        "scenario_top_25_seg_ids": sorted(scenario_top),
-    }
+    comparison = {"spearman_rank_correlation": rho}
+    for top_k in TOP_K_SIZES:
+        reference_top = set(
+            joined.sort_values(
+                [f"{column}_reference", "seg_id"], ascending=[False, True]
+            ).head(top_k).seg_id
+        )
+        scenario_top = set(
+            joined.sort_values(
+                [f"{column}_scenario", "seg_id"], ascending=[False, True]
+            ).head(top_k).seg_id
+        )
+        overlap = reference_top & scenario_top
+        union = reference_top | scenario_top
+        comparison.update({
+            f"top_{top_k}_overlap_count": len(overlap),
+            f"top_{top_k}_jaccard": len(overlap) / len(union) if union else None,
+            f"reference_top_{top_k}_seg_ids": sorted(reference_top),
+            f"scenario_top_{top_k}_seg_ids": sorted(scenario_top),
+        })
+    return comparison
 
 
 def run_sensitivity(config_path: Path, limit: int | None = None) -> None:
@@ -250,7 +253,7 @@ def run_sensitivity(config_path: Path, limit: int | None = None) -> None:
         },
         "configured_speed_defaults_mph": config.get("speeds_mph", {}),
         "tie_perturbation_seconds": config.get("tie_perturbation_seconds"),
-        "top_k": TOP_K,
+        "top_k_sizes": list(TOP_K_SIZES),
         "scenarios": summaries,
         "limitations": [
             "The speed multipliers are stress-test assumptions, not empirically calibrated speeds.",
