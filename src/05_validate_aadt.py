@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 
 import geopandas as gpd
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
@@ -121,7 +122,7 @@ def _section_geometry(route_geometry: dict, begin: float, end: float, county):
     return unary_union(clipped) if clipped else None
 
 
-def _match_baseline_volume(section, roads: gpd.GeoDataFrame, tolerance_m: int):
+def _match_model_metric(section, roads: gpd.GeoDataFrame, tolerance_m: int, metric: str):
     corridor = section.buffer(tolerance_m, cap_style=2)
     positions = sorted(roads.sindex.query(corridor, predicate="intersects"))
     values = []
@@ -130,11 +131,86 @@ def _match_baseline_volume(section, roads: gpd.GeoDataFrame, tolerance_m: int):
         road = roads.geometry.iloc[int(position)]
         overlap_length = road.intersection(corridor).length
         if overlap_length > 0:
-            values.append(float(roads["baseline_volume"].iloc[int(position)]))
+            values.append(float(roads[metric].iloc[int(position)]))
             weights.append(overlap_length)
     if not weights:
         return None, 0
     return float(np.average(values, weights=weights)), len(weights)
+
+
+def _match_baseline_volume(section, roads: gpd.GeoDataFrame, tolerance_m: int):
+    return _match_model_metric(section, roads, tolerance_m, "baseline_volume")
+
+
+def _write_validation_plots(sections: gpd.GeoDataFrame, output_dir: Path) -> list[dict]:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    plots = []
+    for metric, title in (
+        ("model_baseline_workers", "AADT vs. modeled baseline volume"),
+        ("model_added_person_minutes", "AADT vs. modeled added person-minutes"),
+        ("model_stranded_workers", "AADT vs. modeled stranded workers"),
+    ):
+        figure, axes = plt.subplots(1, 3, figsize=(15, 4.5), sharex=True)
+        for axis, tolerance in zip(axes, TOLERANCES_M):
+            model_column = f"{metric}_{tolerance}m"
+            matched = sections[
+                ["aadt_vehicles_per_day", model_column]
+            ].dropna()
+            axis.scatter(
+                matched["aadt_vehicles_per_day"],
+                matched[model_column],
+                s=12,
+                alpha=0.55,
+            )
+            axis.set_title(f"{tolerance} m match")
+            axis.set_xlabel("AADT vehicles/day")
+            axis.set_ylabel(metric.replace("_", " ").replace("model ", ""))
+            axis.grid(alpha=0.2)
+        figure.suptitle(title)
+        figure.tight_layout()
+        path = output_dir / f"{metric}.png"
+        figure.savefig(path, dpi=160, bbox_inches="tight")
+        plt.close(figure)
+        plots.append({
+            "title": title,
+            "path": str(path.relative_to(ROOT)),
+            "sha256": _sha256(path),
+        })
+    return plots
+
+
+def _build_spot_check_table(sections: gpd.GeoDataFrame, count: int = 20) -> pd.DataFrame:
+    spot_check = sections[
+        [
+            "station",
+            "route_id",
+            "begin_milepoint",
+            "end_milepoint",
+            "description",
+            "aadt_vehicles_per_day",
+            "model_baseline_workers_30m",
+            "model_added_person_minutes_30m",
+            "model_stranded_workers_30m",
+            "matched_osm_segments_30m",
+        ]
+    ].copy()
+    spot_check["aadt_rank"] = spot_check["aadt_vehicles_per_day"].rank(
+        method="average", ascending=False
+    )
+    spot_check["baseline_volume_rank"] = spot_check[
+        "model_baseline_workers_30m"
+    ].rank(method="average", ascending=False)
+    spot_check["absolute_baseline_rank_gap"] = (
+        spot_check["aadt_rank"] - spot_check["baseline_volume_rank"]
+    ).abs()
+    return (
+        spot_check.sort_values(
+            ["absolute_baseline_rank_gap", "route_id", "station"],
+            ascending=[False, True, True],
+        )
+        .head(count)
+        .copy()
+    )
 
 
 def _sha256(path: Path) -> str:
@@ -211,15 +287,20 @@ def validate_aadt(config_path: Path) -> None:
         raise ValueError("Criticality and GeoJSON segment IDs do not match exactly")
     roads["seg_id"] = roads["seg_id"].astype(str)
     metrics["seg_id"] = metrics["seg_id"].astype(str)
+    required_metrics = ["baseline_volume", "added_person_minutes", "stranded_workers"]
+    missing_metrics = sorted(set(required_metrics).difference(metrics.columns))
+    if missing_metrics:
+        raise ValueError(f"Criticality table is missing metrics: {missing_metrics}")
     roads = roads.merge(
-        metrics[["seg_id", "baseline_volume"]],
+        metrics[["seg_id", *required_metrics]],
         on="seg_id",
         how="left",
         validate="one_to_one",
     )
-    roads["baseline_volume"] = pd.to_numeric(roads["baseline_volume"], errors="raise")
-    if roads["baseline_volume"].isna().any():
-        raise ValueError("Baseline volume contains missing values")
+    for metric in required_metrics:
+        roads[metric] = pd.to_numeric(roads[metric], errors="raise")
+        if roads[metric].isna().any():
+            raise ValueError(f"Criticality metric contains missing values: {metric}")
 
     for tolerance in TOLERANCES_M:
         scores = []
@@ -230,6 +311,12 @@ def validate_aadt(config_path: Path) -> None:
             counts.append(count)
         sections[f"model_baseline_workers_{tolerance}m"] = scores
         sections[f"matched_osm_segments_{tolerance}m"] = counts
+        for metric in ("added_person_minutes", "stranded_workers"):
+            metric_scores = []
+            for section in sections.geometry:
+                score, _ = _match_model_metric(section, roads, tolerance, metric)
+                metric_scores.append(score)
+            sections[f"model_{metric}_{tolerance}m"] = metric_scores
 
     output_path = ROOT / paths["aadt_validation"]
     summary_path = ROOT / paths["aadt_validation_summary"]
@@ -243,8 +330,16 @@ def validate_aadt(config_path: Path) -> None:
         output_columns.extend((
             f"model_baseline_workers_{tolerance}m",
             f"matched_osm_segments_{tolerance}m",
+            f"model_added_person_minutes_{tolerance}m",
+            f"model_stranded_workers_{tolerance}m",
         ))
     sections[output_columns].sort_values(["route_id", "station"]).to_csv(output_path, index=False)
+
+    validation_plot_dir = ROOT / "data" / "processed" / "aadt_validation"
+    validation_plots = _write_validation_plots(sections, validation_plot_dir)
+    spot_check = _build_spot_check_table(sections)
+    spot_check_path = ROOT / "data" / "processed" / "aadt_validation_spot_check.csv"
+    spot_check.to_csv(spot_check_path, index=False)
 
     correlations = {}
     for tolerance in TOLERANCES_M:
@@ -257,11 +352,36 @@ def validate_aadt(config_path: Path) -> None:
         else:
             rho = None
             p_value = None
+        criticality_correlations = {}
+        for metric in ("added_person_minutes", "stranded_workers"):
+            criticality_column = f"model_{metric}_{tolerance}m"
+            criticality_matched = sections[["aadt_vehicles_per_day", criticality_column]].dropna()
+            if (
+                len(criticality_matched) >= 3
+                and criticality_matched["aadt_vehicles_per_day"].nunique() > 1
+                and criticality_matched[criticality_column].nunique() > 1
+            ):
+                criticality_result = spearmanr(
+                    criticality_matched["aadt_vehicles_per_day"],
+                    criticality_matched[criticality_column],
+                )
+                criticality_correlations[metric] = {
+                    "matched_station_sections": int(len(criticality_matched)),
+                    "spearman_rho": float(criticality_result.statistic),
+                    "p_value": float(criticality_result.pvalue),
+                }
+            else:
+                criticality_correlations[metric] = {
+                    "matched_station_sections": int(len(criticality_matched)),
+                    "spearman_rho": None,
+                    "p_value": None,
+                }
         correlations[str(tolerance)] = {
             "matched_station_sections": int(len(matched)),
             "eligible_station_sections": int(len(sections)),
             "spearman_rho": rho,
             "p_value": p_value,
+            "criticality_vs_aadt": criticality_correlations,
         }
 
     summary = {
@@ -275,9 +395,18 @@ def validate_aadt(config_path: Path) -> None:
             "Interpolate UDOT route M-values between each station's begin/end milepoints, "
             "clip the section to the saved county boundary, buffer by the listed tolerance, "
             "and calculate the overlap-length-weighted mean baseline_volume of intersecting "
-            "OSM segments. Compare ranks only."
+            "OSM segments. The same spatial match also aggregates added_person_minutes and "
+            "stranded_workers for a provisional criticality-versus-AADT rank comparison."
         ),
         "correlations_by_tolerance_m": correlations,
+        "validation_plots": validation_plots,
+        "manual_review_candidates": {
+            "path": str(spot_check_path.relative_to(ROOT)),
+            "sha256": _sha256(spot_check_path),
+            "count": int(len(spot_check)),
+            "selection": "Largest absolute rank gaps between AADT and modeled baseline volume at the 30 m match tolerance.",
+            "status": "candidate sections only; no hand verification performed",
+        },
         "data_sources": {
             "aadt_workbook": {
                 "path": str(inputs["aadt"].relative_to(ROOT)),
@@ -306,6 +435,7 @@ def validate_aadt(config_path: Path) -> None:
         },
         "limitations": [
             "AADT is vehicles per day; modeled baseline_volume is workers using a segment on a typical weekday. Only rank correlation is interpreted, not magnitude agreement.",
+            "Criticality-versus-AADT correlations aggregate segment criticality within route sections with overlap-length-weighted averages; this spatial aggregation is not segment-level validation.",
             "The route-measure service snapshot and OSM network are from different dates.",
             "Current OSM network provenance has a documented mixed-endpoint cache caveat; a clean endpoint-isolated rebuild has not completed.",
             "Spatial route matching is approximate and its tolerance affects which OSM segments are included.",

@@ -74,7 +74,7 @@ else:
         st.error(f"Analysis output validation failed: {exc}")
         st.stop()
 
-    st.warning("Demonstration results: free-flow travel times and modeled gateways. The OSM cache may have reused data across Overpass endpoints. Isolate the endpoint and rebuild before treating scores as validated findings. AADT validation and sensitivity analyses are still outstanding.")
+    st.warning("Demonstration results: free-flow travel times and modeled gateways. The OSM cache may have reused data across Overpass endpoints. Isolate the endpoint and rebuild before treating scores as validated findings. A provisional AADT screening comparison is available; it is not independent validation. Sensitivity to other assumptions remains outstanding.")
     with st.sidebar:
         st.header("Explore")
         metric_label = st.selectbox("Map color by", list(METRICS))

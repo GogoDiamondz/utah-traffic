@@ -56,3 +56,13 @@ The final-semester project portfolio and defense is due Friday, December 11, 202
 - Respect source licenses and service terms. In particular, retain OpenStreetMap attribution and follow the tile service usage policy documented in `README.md`.
 - Do not repeatedly retry a public data endpoint after it reports capacity or queue-full errors. Stop, document the blocker, and do not silently switch sources; obtain a permitted, reproducible source before changing provenance.
 - Run the smallest relevant tests or checks after code changes and report what was and was not verified.
+
+## Recorded technical status
+
+- The routed-sanity suite covers the synthetic dead-end, parallel-alternative, nonnegative-delay, no-op baseline, rerouting, stranded-worker, and bidirectional-closure cases.
+- OSM `ref` tags identify I-15 segments among the highest-ranked saved results, but this is a snapshot check and not external validation.
+- The tie perturbation modifies `routing_weight`; Dijkstra uses that value for both route selection and modeled delay differences. Keep `travel_time` separate from the tie-break objective, and describe this limitation accurately.
+- A clean, endpoint-isolated OSM rebuild remains blocked by public Overpass capacity/queue errors. Do not retry repeatedly or change provenance without the student's approval and a reproducible permitted source.
+- Do not claim that AADT validates closure criticality. AADT comparison is a rank-level screening comparison using different units and source dates.
+- AADT work is complete only with the rank results, tolerance sensitivity, generated plots, and an explicit hand-review status. A deterministic spot-check CSV identifies candidates but does not prove hand verification.
+- Update this status section when a technical milestone, blocker, or verification result materially changes.

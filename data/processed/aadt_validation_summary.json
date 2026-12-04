@@ -181,26 +181,86 @@
       "reason": "Route M values do not cover interval 4.8081 to 6.3746"
     }
   ],
-  "matching_method": "Interpolate UDOT route M-values between each station's begin/end milepoints, clip the section to the saved county boundary, buffer by the listed tolerance, and calculate the overlap-length-weighted mean baseline_volume of intersecting OSM segments. Compare ranks only.",
+  "matching_method": "Interpolate UDOT route M-values between each station's begin/end milepoints, clip the section to the saved county boundary, buffer by the listed tolerance, and calculate the overlap-length-weighted mean baseline_volume of intersecting OSM segments. The same spatial match also aggregates added_person_minutes and stranded_workers for a provisional criticality-versus-AADT rank comparison.",
   "correlations_by_tolerance_m": {
     "15": {
       "matched_station_sections": 694,
       "eligible_station_sections": 701,
       "spearman_rho": 0.6389006174884982,
-      "p_value": 7.070569162245564e-81
+      "p_value": 7.070569162245564e-81,
+      "criticality_vs_aadt": {
+        "added_person_minutes": {
+          "matched_station_sections": 694,
+          "spearman_rho": 0.5290731575403496,
+          "p_value": 2.5744879025735522e-51
+        },
+        "stranded_workers": {
+          "matched_station_sections": 694,
+          "spearman_rho": -0.0939145411021881,
+          "p_value": 0.01332041751094509
+        }
+      }
     },
     "30": {
       "matched_station_sections": 696,
       "eligible_station_sections": 701,
       "spearman_rho": 0.616825320042813,
-      "p_value": 3.4254574058069557e-74
+      "p_value": 3.4254574058069557e-74,
+      "criticality_vs_aadt": {
+        "added_person_minutes": {
+          "matched_station_sections": 696,
+          "spearman_rho": 0.5022351284949197,
+          "p_value": 9.415315616449568e-46
+        },
+        "stranded_workers": {
+          "matched_station_sections": 696,
+          "spearman_rho": -0.0774783759023383,
+          "p_value": 0.041011051962145495
+        }
+      }
     },
     "50": {
       "matched_station_sections": 697,
       "eligible_station_sections": 701,
       "spearman_rho": 0.6012210499195537,
-      "p_value": 1.0044663093281589e-69
+      "p_value": 1.0044663093281589e-69,
+      "criticality_vs_aadt": {
+        "added_person_minutes": {
+          "matched_station_sections": 697,
+          "spearman_rho": 0.4761251653718627,
+          "p_value": 1.0065739233368542e-40
+        },
+        "stranded_workers": {
+          "matched_station_sections": 697,
+          "spearman_rho": -0.06739582460063895,
+          "p_value": 0.07538262638233097
+        }
+      }
     }
+  },
+  "validation_plots": [
+    {
+      "title": "AADT vs. modeled baseline volume",
+      "path": "data\\processed\\aadt_validation\\model_baseline_workers.png",
+      "sha256": "ca06491f666fa601653de0f2d06b806510819d6c3ddf130c069a048e199df1cb"
+    },
+    {
+      "title": "AADT vs. modeled added person-minutes",
+      "path": "data\\processed\\aadt_validation\\model_added_person_minutes.png",
+      "sha256": "44eecf4f88b4f01dc4191fe237c27649ce0dde3a3462a397f4b53efc10a2ff49"
+    },
+    {
+      "title": "AADT vs. modeled stranded workers",
+      "path": "data\\processed\\aadt_validation\\model_stranded_workers.png",
+      "sha256": "b31112c176c071f4c84e93d40a194f777d4549160ce9e4ae7b2ba5d7226099f2"
+    }
+  ],
+  "manual_review_candidates": {
+    "path": "data\\processed\\aadt_validation_spot_check.csv",
+    "sha256": "8dff2ca194dcedb0e948915bc6d34e147a7a767bf27a963a7303a7c174f32132",
+    "count": 20,
+    "selection": "Largest absolute rank gaps between AADT and modeled baseline volume at the 30 m match tolerance.",
+    "status": "candidate sections only; no hand verification performed"
   },
   "data_sources": {
     "aadt_workbook": {
@@ -230,6 +290,7 @@
   },
   "limitations": [
     "AADT is vehicles per day; modeled baseline_volume is workers using a segment on a typical weekday. Only rank correlation is interpreted, not magnitude agreement.",
+    "Criticality-versus-AADT correlations aggregate segment criticality within route sections with overlap-length-weighted averages; this spatial aggregation is not segment-level validation.",
     "The route-measure service snapshot and OSM network are from different dates.",
     "Current OSM network provenance has a documented mixed-endpoint cache caveat; a clean endpoint-isolated rebuild has not completed.",
     "Spatial route matching is approximate and its tolerance affects which OSM segments are included.",
