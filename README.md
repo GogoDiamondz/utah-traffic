@@ -41,6 +41,14 @@ On the current demand table, 8,579 of 83,455 OD rows (25,602 of 400,969 workers)
 
 Like the speed analysis, this uses local intermediate inputs in `data/interim/`, which are not included in the repository. The network provenance caveat above still applies.
 
+## Gateway grouping-radius sensitivity
+
+Run `python src/08_gateway_grouping_sensitivity.py` to recluster the same 24 saved boundary crossings at 1 km and 4 km, compared with the configured 2 km radius. This rebuilds virtual gateway nodes and connectors for each scenario, then recomputes all segment closures. It does not download or refresh roads. Use `--limit 20` only as a smoke test.
+
+The 1 km scenario produced 18 groups, changed 8,782 OD rows (about 10%) and 21,690 workers (about 5%), and retained all 25 top added-person-minute segments; rank correlation was 0.995. The 4 km scenario produced 15 groups, changed 65,015 OD rows (about 78%) and 207,872 workers (about 52%); rank correlation was 0.988, but only 19 of the reference top 25 remained in the top 25. These stress-test radii are not calibrated recommendations. Results are in `data/processed/gateway_grouping_sensitivity/summary.json` and the per-radius CSVs.
+
+The analysis reuses the saved network and demand intermediates, so its outputs remain provisional and depend on local files not included in the repository.
+
 ## Processed outputs
 
 The pipeline creates these app inputs in `data/processed/`:
@@ -62,4 +70,4 @@ This analysis models Utah County's road network down to tertiary roads. Resident
 
 ## Status
 
-Demand aggregation, road-network construction, closure analysis, the Streamlit map viewer, a provisional UDOT AADT comparison, and speed and gateway-assignment sensitivity analyses are implemented. Sensitivity to other assumptions remains outstanding. Current processed closure results need a fresh endpoint-isolated rebuild before interpretation.
+Demand aggregation, road-network construction, closure analysis, the Streamlit map viewer, a provisional UDOT AADT comparison, and speed, gateway-assignment, and gateway-grouping sensitivity analyses are implemented. Sensitivity to other assumptions remains outstanding. Current processed closure results need a fresh endpoint-isolated rebuild before interpretation.

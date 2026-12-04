@@ -5,6 +5,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 from pathlib import Path
 import time
 
@@ -34,6 +35,32 @@ def _first_value(value):
     if isinstance(value, (list, tuple)):
         return value[0] if value else None
     return value
+
+
+def _cluster_gateway_crossings(
+    graph: nx.MultiDiGraph,
+    crossing_ids: list[int],
+    clustering_radius: float,
+) -> list[list[int]]:
+    if not math.isfinite(clustering_radius) or clustering_radius <= 0:
+        raise ValueError("Gateway grouping radius must be positive and finite")
+    if not crossing_ids:
+        raise ValueError("Cannot cluster an empty set of gateway crossings")
+
+    coordinates = [
+        (graph.nodes[node]["x"], graph.nodes[node]["y"])
+        for node in crossing_ids
+    ]
+    pairs = cKDTree(coordinates).query_pairs(clustering_radius)
+    clusters = nx.Graph()
+    clusters.add_nodes_from(crossing_ids)
+    clusters.add_edges_from(
+        (crossing_ids[i], crossing_ids[j]) for i, j in pairs
+    )
+    return sorted(
+        (sorted(group) for group in nx.connected_components(clusters)),
+        key=lambda group: group[0],
+    )
 
 
 def _write_segment_geojson(graph: nx.MultiDiGraph, output: Path, crs: str) -> int:
@@ -156,15 +183,11 @@ def build_network(config_path: Path) -> None:
         raise ValueError("No modeled road nodes cross the Utah County boundary")
 
     crossing_ids = sorted(crossing_nodes)
-    coordinates = [(graph.nodes[node]["x"], graph.nodes[node]["y"]) for node in crossing_ids]
     clustering_radius = float(config.get("gateway_grouping_m", 2000))
-    pairs = cKDTree(coordinates).query_pairs(clustering_radius)
-    clusters = nx.Graph()
-    clusters.add_nodes_from(crossing_ids)
-    clusters.add_edges_from((crossing_ids[i], crossing_ids[j]) for i, j in pairs)
-    candidate_groups = sorted(
-        (sorted(group) for group in nx.connected_components(clusters)),
-        key=lambda group: group[0],
+    candidate_groups = _cluster_gateway_crossings(
+        graph,
+        crossing_ids,
+        clustering_radius,
     )
 
     gateway_records = []
