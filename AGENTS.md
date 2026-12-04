@@ -6,23 +6,43 @@ This repository contains a Utah County road-criticality demonstration project. I
 
 This is a deterministic graph-based scenario analysis, not a trained predictive model. Current results are demonstration outputs, not validated transportation findings. Read `README.md` and the relevant design or source files before making claims about the project. Preserve documented caveats about gateway assignment, excluded local roads, free-flow assumptions, data provenance, and validation gaps.
 
-## Semester project context
+## Semester project requirements and rubric
 
-The project is intended to support a final-semester portfolio and defense due Friday, December 11, 2026 at 11:59 p.m. Mountain Time. The assignment calls for a reproducible project package, a concise system report, a system charter and artifact registry, observation and representation materials, evidence and reasoning, simulation and alternatives, bounded-AI documentation, and a feedback/responsibility/revision plan. The complete submission also includes a 1,500–2,000 word written defense, supporting assets, and a five-minute video.
+The final-semester project portfolio and defense is due Friday, December 11, 2026 at 11:59 p.m. Mountain Time. The assignment describes a “ten top-level deliverables” contract, but the supplied contract numbers eight sections. The eight numbered deliverables and the complete rubric below reproduce the supplied assignment; do not invent two additional deliverables. The complete submission also calls for a reproducible package, a 1,500–2,000 word written defense, supporting assets, and a five-minute video.
 
-The rubric emphasizes:
+### Final portfolio contract
 
-- Domain and observation: bounded consequential question, decision owner, affected parties, provenance, data quality, and limits (15 points).
-- Semantics and representation: dictionary, ontology, units, identity, time, relational and alternate representations, and visible translation losses (15 points).
-- Reasoning and uncertainty: exploration, warranted claims, baseline, appropriate model, held-out evaluation, uncertainty, causal discipline, and failure cases (20 points).
-- Simulation and alternatives: model purpose, represented world, verification, validation, replication, sensitivity, objectives, constraints, and tradeoffs (15 points).
-- Decision and responsibility: recommendation versus authority, decision owner, consequences, monitoring, contestability, stopping, correction, and revision (15 points).
-- Integration and reproducibility: registry, versions and links, reproducible package, traceability, join tests, controlled failure, and repair or bounded gaps (10 points).
-- Communication and defense: concise written defense, evidence assets, focused video, individual mastery, and precise claims (10 points).
+1. **Reproducible project package**
+   - Clear entry point and run instructions.
+   - Frozen or retrievable inputs permitted by the data contract.
+   - Dependency and environment record.
+   - Deterministic seeds where appropriate.
+   - Code, queries, tests, and generated artifacts.
+   - No secret credentials or sensitive data.
+2. **Concise system report:** Organize the report around the consequential question, claims, alternatives, and decision—not the chronological list of assignments.
+3. **System charter and artifact registry:** Include the required charter, stable identifiers, versions, statuses, dependencies, owners, uses, and locations.
+4. **Observation, semantics, and representation package:** Include or link the domain boundary, provenance inventory, immutable-source record, dictionary, ontology, relational representation, and materially different second representation.
+5. **Evidence and reasoning package:** Include the exploratory audit, explanatory evidence, baseline, primary model or approved equivalent, evaluation, uncertainty, failure limits, and causal question.
+6. **Simulation, alternatives, and decision package:** Include model purpose, represented world, verification, validation evidence, sensitivity, objectives, constraints, tradeoffs, recommendation, and decision owner.
+7. **Bounded AI package:** Include AI purpose, context and semantic dependencies, interface and skill versions where applicable, evaluation cases, authorization envelope, observable trace, red-team result, regression cases, and AI-assistance log.
+8. **Feedback, responsibility, and revision plan:** Include expected consequences, monitoring design, contestability, ownership, stop and escalation conditions, correction procedure, version supersession, and retirement triggers.
+
+### Rubric: Final Portfolio — Knowledge System and Individual Defense
+
+| Criterion | Full-credit description | Points |
+|---|---|---:|
+| **Domain and observation** | Bounded consequential question; decision owner and affected parties; defensible observation process, provenance, selection, quality, and limits. | 15 |
+| **Semantics and representation** | Correct dictionary, ontology, units, identity, time, relational and alternate representations; translation losses made visible. | 15 |
+| **Reasoning and uncertainty** | Exploration, warranted claims, baseline, appropriate model or equivalent, held-out evaluation, uncertainty, causal discipline, failure cases, and honest limits. | 20 |
+| **Simulation and alternatives** | Model purpose and represented world; verification, validation evidence, replications, sensitivity, objectives, constraints, and meaningful tradeoffs. | 15 |
+| **Decision, action, and responsibility** | Recommendation distinguished from authority and action; legitimate decision owner; expected consequences, monitoring, contestability, stopping, correction, and revision. | 15 |
+| **Integration and reproducibility** | Stable registry, working versions and links, reproducible package, backward and forward trace, join tests, controlled failure, and repair or bounded unresolved gap. | 10 |
+| **Communication and written defense** | Concise 1,500–2,000 word defense, legible evidence assets, focused five-minute video, individual mastery, and precise claims without decorative certainty. | 10 |
+| **Total** |  | **100** |
 
 ## Scope and authorship
 
-- The student will write the final portfolio narrative, written defense, and video. Do not write, submit, or represent these as the student's work unless the student explicitly asks for help with a specific component.
+- The student owns and will complete the final portfolio narrative, 1,500–2,000 word written defense, supporting assets, and five-minute video after the code work. Agents should focus on code and technical evidence; do not create or write those student-authored deliverables unless the student explicitly asks for help with a specific component.
 - Do not claim personal verification, authorship, decisions, or understanding on the student's behalf. Clearly distinguish generated analysis from student-reviewed or student-verified work.
 - Help with project code, tests, reproducibility, data dictionaries, provenance, evaluation, limitations, and other technical evidence when asked. Do not create portfolio artifacts or restructure the project solely to satisfy the rubric without the student's request.
 - Treat the assignment and rubric as context and constraints, not evidence that a requirement has already been met. Mark uncompleted, uncertain, or unverified work honestly.

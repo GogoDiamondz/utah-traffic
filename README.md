@@ -51,11 +51,17 @@ The analysis reuses the saved network and demand intermediates, so its outputs r
 
 ## Tie-break sensitivity
 
-Run `python src/09_tie_sensitivity.py` to recompute all closures with deterministic segment-ID perturbations of 0.001 and 0.1 seconds, compared with the configured 0.01 seconds. The perturbation changes route selection only; reported travel times remain unperturbed. Use `--limit 20` only as a smoke test.
+Run `python src/09_tie_sensitivity.py` to recompute all closures with deterministic segment-ID perturbations of 0.001 and 0.1 seconds, compared with the configured 0.01 seconds. The perturbation is added to `routing_weight`, which Dijkstra uses both to choose routes and calculate delay differences. It leaves saved `travel_time` attributes unchanged, but contributes to the modeled routing-cost objective and reported added-person-minutes. Use `--limit 20` only as a smoke test.
 
 Added-person-minute ranks correlated 1.000 with the reference at 0.001 seconds and 0.9998 at 0.1 seconds; all 20 top-ranked segments remained in both scenarios. Stranded-worker rankings were unchanged. These results suggest ranking stability to the tested tie-break magnitudes, not certainty in near-equal route choices or model accuracy. Results are in `data/processed/tie_sensitivity/summary.json` and the per-scenario CSVs.
 
 This analysis also uses the saved network and demand intermediates and inherits their provenance limitations.
+
+## Routing sanity checks
+
+The routing tests cover the design guide's synthetic sanity cases: an unused disconnected dead-end scores zero; closing one of two parallel segments only 0.5 seconds slower adds about 0.83 person-minutes for 100 workers and strands nobody; closure scores do not report negative added person-minutes; and running the closure sweep leaves baseline graph weights and route distances unchanged.
+
+For the saved network snapshot, OSM `ref` tags identify I-15 segments at ranks 6, 9-22, and 24 among the top 25 by added person-minutes (13 of the top 20). The highest-ranked segment is US 6. This is a snapshot-specific sanity check, not external validation; the results still require a fresh endpoint-isolated rebuild before interpretation.
 
 ## Processed outputs
 

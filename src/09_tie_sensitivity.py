@@ -171,8 +171,9 @@ def run_sensitivity(config_path: Path, limit: int | None = None) -> None:
             "perturbation magnitudes, then recompute all segment closures."
         ),
         "interpretation": (
-            "The perturbation affects route selection only; reported trip times still use "
-            "unperturbed travel_time values."
+            "The perturbation is added to routing_weight, which Dijkstra uses both to choose "
+            "routes and to calculate delay differences. It leaves the saved travel_time "
+            "attributes unchanged, but contributes to the modeled routing-cost objective."
         ),
         "inputs": {
             key: {
