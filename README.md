@@ -23,7 +23,15 @@ Current processed results are demonstration results based on free-flow travel ti
 
 Run `python src/05_validate_aadt.py` to compare UDOT's 2023 AADT counts with modeled baseline worker volumes using the saved AADT workbook, route-measure snapshot, county boundary, and processed road outputs. Results are written to `data/processed/aadt_validation.csv` and `data/processed/aadt_validation_summary.json`; the summary records source hashes and method details.
 
-The current comparison produced 701 route sections intersecting the county. Spearman rank correlations were 0.639 (694 matched sections) at 15 m, 0.617 (696) at 30 m, and 0.601 (697) at 50 m. These are provisional screening results, not independent validation of closure criticality: AADT measures vehicles/day while the model measures workers, route and road-network dates differ, and spatial matching depends on tolerance. The route snapshot had measure-coverage gaps for 35 AADT rows whose route IDs matched; not all necessarily intersect the county. An earlier exploratory pass reported 717 candidate sections, which this reproducible stage does not reproduce; the earlier inclusion criteria were not retained, so use the generated summary for the current counts. A clean OSM rebuild and broader sensitivity analyses remain outstanding.
+The current comparison produced 701 route sections intersecting the county. Spearman rank correlations were 0.639 (694 matched sections) at 15 m, 0.617 (696) at 30 m, and 0.601 (697) at 50 m. These are provisional screening results, not independent validation of closure criticality: AADT measures vehicles/day while the model measures workers, route and road-network dates differ, and spatial matching depends on tolerance. The route snapshot had measure-coverage gaps for 35 AADT rows whose route IDs matched; not all necessarily intersect the county. An earlier exploratory pass reported 717 candidate sections, which this reproducible stage does not reproduce; the earlier inclusion criteria were not retained, so use the generated summary for the current counts. A clean OSM rebuild and sensitivity to other assumptions remain outstanding.
+
+## Speed sensitivity
+
+Run `python src/06_sensitivity_analysis.py` to recompute all segment closures with assumed speeds for secondary, tertiary, and link roads set 20% lower and 20% higher than the configured values. Network topology, demand, gateways, and other settings are held fixed. The script compares added-person-minute and stranded-worker rankings with the current `edge_criticality.csv`, then writes per-scenario CSVs and a hash-bearing summary to `data/processed/speed_sensitivity/`. Use `--limit 20` only as a smoke test; limited previews are not full sensitivity results.
+
+On the current 4,278-segment network, added-person-minute ranks correlated 0.971 with the reference when the selected speeds were 20% lower and 0.969 when 20% higher; 23 and 24 of the reference top 25 remained in the top 25, respectively. Stranded-worker rankings had correlation 1.000 and all 25 top-ranked segments remained in both scenarios. This indicates stability to these specific speed changes, not that the assumed speeds or closure estimates are accurate.
+
+These are assumption stress tests, not empirically calibrated speeds or validation of traffic conditions. The analysis uses the saved network and demand artifacts in `data/interim/`; the network provenance caveat above applies, and the required intermediate inputs are not included in the repository.
 
 ## Processed outputs
 
@@ -46,4 +54,4 @@ This analysis models Utah County's road network down to tertiary roads. Resident
 
 ## Status
 
-Demand aggregation, road-network construction, closure analysis, the Streamlit map viewer, and a provisional UDOT AADT comparison are implemented. Broader sensitivity analyses remain outstanding. Current processed closure results need a fresh endpoint-isolated rebuild before interpretation.
+Demand aggregation, road-network construction, closure analysis, the Streamlit map viewer, a provisional UDOT AADT comparison, and speed-sensitivity analysis are implemented. Sensitivity to other assumptions remains outstanding. Current processed closure results need a fresh endpoint-isolated rebuild before interpretation.
