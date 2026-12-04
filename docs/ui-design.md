@@ -4,7 +4,7 @@
 
 Design a demonstration interface for exploring the road-criticality results described in the project design guide. The primary experience is an interactive map: users can see where modeled closures add the most commute time, select a segment, and inspect its effects alongside a ranked list.
 
-This is a presentation layer over saved analysis outputs. It must not calculate or imply results that the pipeline has not produced. The current repository implements demand aggregation only; network construction, routing, closure analysis, validation, and map reporting are still planned. Until those outputs exist, show a clear unavailable-data state rather than sample scores or fabricated map features.
+This is a presentation layer over saved analysis outputs. It must not calculate or imply results that the pipeline has not produced. The repository now implements the major-road network, demand mapping, closure analysis, sensitivity summaries, and a provisional AADT screening stage. If generated outputs are missing or inconsistent, show a clear unavailable-data state rather than sample scores or fabricated map features. The current saved network remains subject to the documented mixed-endpoint provenance caveat.
 
 ## Audience and demo story
 

@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "config.yaml"
 RESULTS_PATH = ROOT / "data/processed/edge_criticality.csv"
 GEOMETRY_PATH = ROOT / "data/processed/edge_geometry.geojson"
+AADT_SUMMARY_PATH = ROOT / "data/processed/aadt_validation_summary.json"
+SPEED_SUMMARY_PATH = ROOT / "data/processed/speed_sensitivity/summary.json"
+GATEWAY_ASSIGNMENT_SUMMARY_PATH = ROOT / "data/processed/gateway_sensitivity/summary.json"
+GATEWAY_GROUPING_SUMMARY_PATH = ROOT / "data/processed/gateway_grouping_sensitivity/summary.json"
+TIE_SUMMARY_PATH = ROOT / "data/processed/tie_sensitivity/summary.json"
 DISCLAIMER = """**Study boundary and its limits.** This analysis models Utah County's road network down to tertiary roads (motorways, trunk, primary, secondary and tertiary roads, plus ramps and links). Residential and other local streets are excluded. Points where major roads cross the county line are treated as *gateway nodes*. Commuters who live or work outside the county are assigned to the gateway nearest their home or job tract's center, measured in a straight line, and trips with both ends outside the county are dropped as through traffic. As a result:
 
 - Roads near gateways may look more critical than they are, because all outside traffic is forced through one point. Results near the county edge should not be over-interpreted.
@@ -74,7 +79,7 @@ else:
         st.error(f"Analysis output validation failed: {exc}")
         st.stop()
 
-    st.warning("Demonstration results: free-flow travel times and modeled gateways. The OSM cache may have reused data across Overpass endpoints. Isolate the endpoint and rebuild before treating scores as validated findings. A provisional AADT screening comparison is available; it is not independent validation. Sensitivity to other assumptions remains outstanding.")
+    st.warning("Demonstration results: free-flow travel times and modeled gateways. The OSM cache may have reused data across Overpass endpoints. Isolate the endpoint and rebuild before treating scores as validated findings. A provisional AADT screening comparison and sensitivity analyses are available, but neither is independent validation.")
     with st.sidebar:
         st.header("Explore")
         metric_label = st.selectbox("Map color by", list(METRICS))
@@ -158,6 +163,19 @@ else:
         st.subheader("Ranked segments")
         view.insert(0, "rank", range(1, len(view)+1))
         columns = [c for c in ["rank", "seg_id", "name", "highway", "added_person_minutes", "stranded_workers", "baseline_volume", "near_boundary"] if c in view]
+        top20 = view.head(20)
+        top20_core = top20.loc[
+            ~top20.near_boundary.fillna(False).astype(str).str.lower().isin(["true", "1", "yes"])
+        ]
+        top20_boundary = top20.loc[
+            top20.near_boundary.fillna(False).astype(str).str.lower().isin(["true", "1", "yes"])
+        ]
+        if not top20_core.empty:
+            st.caption("Top 20 — core segments")
+            st.dataframe(top20_core[columns], use_container_width=True, hide_index=True)
+        if not top20_boundary.empty:
+            st.caption("Top 20 — boundary-effect segments shown separately")
+            st.dataframe(top20_boundary[columns], use_container_width=True, hide_index=True)
         st.dataframe(view[columns], use_container_width=True, hide_index=True, on_select="rerun", selection_mode="single-row", key="segments_table")
         selection = st.session_state.get("segments_table", {}).get("selection", {}).get("rows", [])
         if selection:
@@ -169,6 +187,37 @@ else:
 
 st.subheader("What this does / does not mean")
 st.markdown("Scores represent modeled, one-way weekday commute effects for a single segment closure. Travel times are free-flow estimates; they do not model congestion, signals, or capacity. Results reflect modeled work trips and the modeled major-road network, not every trip or local street. A high score indicates limited modeled alternatives under these assumptions; it is not a real-time safety or closure prediction.")
+with st.expander("Evidence and sensitivity status"):
+    if AADT_SUMMARY_PATH.exists():
+        try:
+            aadt_summary = json.loads(AADT_SUMMARY_PATH.read_text(encoding="utf-8"))
+            st.write("**AADT screening (provisional):**")
+            correlations = aadt_summary.get("correlations_by_tolerance_m", {})
+            for tolerance in ("15", "30", "50"):
+                row = correlations.get(tolerance, {})
+                baseline = row.get("spearman_rho")
+                criticality = row.get("criticality_vs_aadt", {}).get("added_person_minutes", {}).get("spearman_rho")
+                st.write(
+                    f"- {tolerance} m: baseline volume rho={baseline:.3f}; "
+                    f"added-person-minute rho={criticality:.3f}"
+                    if isinstance(baseline, (int, float)) and isinstance(criticality, (int, float))
+                    else f"- {tolerance} m: correlation not available"
+                )
+        except Exception as exc:
+            st.warning(f"Could not read AADT summary: {exc}")
+    else:
+        st.write("AADT summary not available.")
+
+    sensitivity_summaries = (
+        ("Speed sensitivity", SPEED_SUMMARY_PATH),
+        ("Gateway assignment", GATEWAY_ASSIGNMENT_SUMMARY_PATH),
+        ("Gateway grouping radius", GATEWAY_GROUPING_SUMMARY_PATH),
+        ("Tie perturbation", TIE_SUMMARY_PATH),
+    )
+    st.write("**Sensitivity analyses:**")
+    for label, path in sensitivity_summaries:
+        st.write(f"- {label}: {'available' if path.exists() else 'not available'}")
+    st.caption("These are assumption stress tests and rank comparisons, not evidence that the model is accurate.")
 with st.expander("Model assumptions"):
     st.write(f"LODES year: {config.get('lodes_year')} · job part: {config.get('lodes_part')} ({config.get('lodes_description')})")
     st.write(f"OSM download date: {config.get('osm_download_date') or 'Not recorded'} · AADT year: {config.get('aadt_year') or 'Not available'}")

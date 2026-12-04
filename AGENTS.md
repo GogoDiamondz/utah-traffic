@@ -65,4 +65,5 @@ The final-semester project portfolio and defense is due Friday, December 11, 202
 - A clean, endpoint-isolated OSM rebuild remains blocked by public Overpass capacity/queue errors. Do not retry repeatedly or change provenance without the student's approval and a reproducible permitted source.
 - Do not claim that AADT validates closure criticality. AADT comparison is a rank-level screening comparison using different units and source dates.
 - AADT work is complete only with the rank results, tolerance sensitivity, generated plots, and an explicit hand-review status. A deterministic spot-check CSV identifies candidates but does not prove hand verification.
+- The map/report surface should distinguish core segments from boundary-effect segments, surface saved evidence summaries, and preserve the mixed-provenance rebuild caveat.
 - Update this status section when a technical milestone, blocker, or verification result materially changes.

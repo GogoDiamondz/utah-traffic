@@ -88,4 +88,4 @@ This analysis models Utah County's road network down to tertiary roads. Resident
 
 ## Status
 
-Demand aggregation, road-network construction, closure analysis, the Streamlit map viewer, a provisional UDOT AADT comparison, and speed, gateway-assignment, gateway-grouping, and tie-break sensitivity analyses are implemented. Sensitivity to other assumptions remains outstanding. Current processed closure results need a fresh endpoint-isolated rebuild before interpretation.
+Demand aggregation, road-network construction, closure analysis, the Streamlit map viewer, the provisional UDOT AADT comparison, and speed, gateway-assignment, gateway-grouping, and tie-break sensitivity analyses are implemented. The map now reports AADT/sensitivity evidence status without presenting it as external validation. Remaining work includes a fresh endpoint-isolated rebuild and any additional assumptions the student chooses to test. Current processed closure results need that rebuild before interpretation.
