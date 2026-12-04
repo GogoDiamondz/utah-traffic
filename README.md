@@ -33,6 +33,14 @@ On the current 4,278-segment network, added-person-minute ranks correlated 0.971
 
 These are assumption stress tests, not empirically calibrated speeds or validation of traffic conditions. The analysis uses the saved network and demand artifacts in `data/interim/`; the network provenance caveat above applies, and the required intermediate inputs are not included in the repository.
 
+## Gateway-assignment sensitivity
+
+Run `python src/07_gateway_sensitivity.py` to compare current nearest-centroid assignment across 17 gateway groups with assignment to the nearest individual boundary-crossing representative, mapped back to the same 17 groups. This isolates the representative-point choice; it does not change the gateway grouping radius or network topology. Use `--limit 20` only as a smoke test.
+
+On the current demand table, 8,579 of 83,455 OD rows (25,602 of 400,969 workers) changed gateway assignment. Despite that, added-person-minute ranks correlated 0.9999 with the reference and all 25 top-ranked segments remained in the top 25; stranded-worker rankings were unchanged. The provisional results are in `data/processed/gateway_sensitivity/summary.json` and `nearest_crossing.csv`. This supports ranking stability to this specific assignment-point change, not the accuracy of gateway assignment or the model's impacts.
+
+Like the speed analysis, this uses local intermediate inputs in `data/interim/`, which are not included in the repository. The network provenance caveat above still applies.
+
 ## Processed outputs
 
 The pipeline creates these app inputs in `data/processed/`:
@@ -54,4 +62,4 @@ This analysis models Utah County's road network down to tertiary roads. Resident
 
 ## Status
 
-Demand aggregation, road-network construction, closure analysis, the Streamlit map viewer, a provisional UDOT AADT comparison, and speed-sensitivity analysis are implemented. Sensitivity to other assumptions remains outstanding. Current processed closure results need a fresh endpoint-isolated rebuild before interpretation.
+Demand aggregation, road-network construction, closure analysis, the Streamlit map viewer, a provisional UDOT AADT comparison, and speed and gateway-assignment sensitivity analyses are implemented. Sensitivity to other assumptions remains outstanding. Current processed closure results need a fresh endpoint-isolated rebuild before interpretation.
