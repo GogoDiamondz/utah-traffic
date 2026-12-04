@@ -108,6 +108,17 @@ python run_project.py check
 python run_project.py app
 ```
 
+To make one controlled attempt to refresh the OSM road snapshot, stage and validate it before
+promotion:
+
+```powershell
+python run_project.py refresh-osm
+```
+
+The refresh script uses one Overpass attempt, preserves live backups under the staged refresh
+directory, rebuilds demand and criticality in staging, reruns AADT validation, and promotes
+validated artifacts only after all required stages complete.
+
 ## Bounded AI and revision evidence
 
 The repository records the technical AI authorization boundary, observable git/test trace, evaluation

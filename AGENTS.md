@@ -63,10 +63,12 @@ The final-semester project portfolio and defense is due Friday, December 11, 202
 - OSM `ref` tags identify I-15 segments among the highest-ranked saved results, but this is a snapshot check and not external validation.
 - The tie perturbation modifies `routing_weight`; Dijkstra uses that value for both route selection and modeled delay differences. Keep `travel_time` separate from the tie-break objective, and describe this limitation accurately.
 - A clean, endpoint-isolated OSM rebuild remains blocked by public Overpass capacity/queue errors. Do not retry repeatedly or change provenance without the student's approval and a reproducible permitted source.
+- A controlled refresh attempt was made on 2026-12-04. It used one staged Overpass attempt, failed with HTTP 502 capacity/queue-full, preserved live artifacts, and promoted no staged output.
 - Do not claim that AADT validates closure criticality. AADT comparison is a rank-level screening comparison using different units and source dates.
 - AADT work is complete only with the rank results, tolerance sensitivity, generated plots, and an explicit hand-review status. A deterministic spot-check CSV identifies candidates but does not prove hand verification.
 - The map/report surface should distinguish core segments from boundary-effect segments, surface saved evidence summaries, and preserve the mixed-provenance rebuild caveat.
 - A reproducibility manifest is technical evidence: it records hashes and environment state but does not validate external data or source provenance.
 - Use `python run_project.py check` as the final local package check; use `python run_project.py app` only to launch the demonstration interface.
+- Use `python run_project.py refresh-osm` for a staged, single-attempt OSM refresh. It must preserve live artifacts until staged network, demand, criticality, and AADT checks pass.
 - The bounded-AI evidence and feedback/revision plan are technical support evidence, not student-authored portfolio conclusions.
 - Update this status section when a technical milestone, blocker, or verification result materially changes.

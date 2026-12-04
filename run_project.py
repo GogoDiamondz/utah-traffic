@@ -51,8 +51,15 @@ if __name__ == "__main__":
     subcommands = parser.add_subparsers(dest="command", required=True)
     subcommands.add_parser("check", help="Compile sources, run tests, and verify the manifest")
     subcommands.add_parser("app", help="Start the Streamlit demonstration app")
+    subcommands.add_parser(
+        "refresh-osm",
+        help="Stage, validate, and promote a fresh OSM network refresh",
+    )
     arguments = parser.parse_args()
 
     if arguments.command == "check":
         raise SystemExit(run_checks())
-    raise SystemExit(run_app())
+    if arguments.command == "app":
+        raise SystemExit(run_app())
+    return_code = run([PYTHON, "src/12_refresh_network.py", "--promote"])
+    raise SystemExit(return_code)

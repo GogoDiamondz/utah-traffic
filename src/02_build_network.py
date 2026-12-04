@@ -128,7 +128,10 @@ def build_network(config_path: Path) -> None:
     ).to_crs("EPSG:4326").iloc[0]
     custom_filter = '["highway"~"^(' + "|".join(OSM_HIGHWAYS) + ')$"]'
 
-    for attempt in range(4):
+    overpass_attempt_limit = int(config.get("overpass_attempt_limit", 4))
+    if overpass_attempt_limit < 1:
+        raise ValueError("overpass_attempt_limit must be at least 1")
+    for attempt in range(overpass_attempt_limit):
         try:
             graph = ox.graph.graph_from_polygon(
                 query_polygon,
@@ -140,7 +143,7 @@ def build_network(config_path: Path) -> None:
             )
             break
         except ResponseStatusCodeError:
-            if attempt == 3:
+            if attempt == overpass_attempt_limit - 1:
                 raise
             delay = 30 * (2**attempt)
             print(f"Overpass request failed; retrying cached query in {delay} seconds")
