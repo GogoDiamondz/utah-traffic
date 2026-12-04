@@ -26,15 +26,19 @@ def _road(graph, start, end, seg_id, seconds):
     )
 
 
-def _sweep(graph, start, end, checkpoint_path):
+def _sweep(graph, start, end, checkpoint_path, journeys=None):
     _, node_index, matrix, best, closure_arcs, metadata = CRITICALITY._build_routing_graph(graph)
-    demand = [{
-        "home": str(start),
-        "work": str(end),
-        "origin": node_index[start],
-        "destination": node_index[end],
-        "workers": 100.0,
-    }]
+    journeys = journeys or [(start, end)]
+    demand = [
+        {
+            "home": str(origin),
+            "work": str(destination),
+            "origin": node_index[origin],
+            "destination": node_index[destination],
+            "workers": 100.0,
+        }
+        for origin, destination in journeys
+    ]
     affected = CRITICALITY._baseline_routes(demand, matrix, best, metadata)
     return CRITICALITY._run_closures(
         sorted(metadata),
@@ -74,6 +78,23 @@ class CriticalityRoutingTests(unittest.TestCase):
 
         self.assertEqual(results["only-road"]["stranded_workers"], 100)
         self.assertAlmostEqual(results["only-road"]["added_person_minutes"], 0)
+
+    def test_closure_removes_both_directions_of_a_segment(self):
+        graph = nx.MultiDiGraph()
+        _road(graph, 1, 2, "bidirectional-road", 30)
+        _road(graph, 2, 1, "bidirectional-road", 30)
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            results = _sweep(
+                graph,
+                1,
+                2,
+                Path(temp_dir) / "checkpoint.csv",
+                journeys=[(1, 2), (2, 1)],
+            )
+
+        self.assertEqual(results["bidirectional-road"]["baseline_volume"], 200)
+        self.assertEqual(results["bidirectional-road"]["stranded_workers"], 200)
 
 
 if __name__ == "__main__":

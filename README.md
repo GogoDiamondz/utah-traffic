@@ -17,7 +17,13 @@ The road network and processed road geometries are derived from OpenStreetMap. Â
 
 ## Results caveat
 
-Current processed results are demonstration results based on free-flow travel times and modeled gateways. The original OSM cache may have reused data across Overpass endpoints. The network builder now isolates cache entries by endpoint, but the network and closure analysis must be rebuilt to refresh these outputs. Do not treat current scores as validated findings until that rebuild is complete. AADT validation and sensitivity analyses are also outstanding.
+Current processed results are demonstration results based on free-flow travel times and modeled gateways. The original OSM cache may have reused data across Overpass endpoints. The network builder now isolates cache entries by endpoint, but the network and closure analysis must be rebuilt to refresh these outputs. A clean rebuild was attempted on 2026-12-04; the configured Overpass endpoint returned repeated HTTP 502 capacity errors and reported its request queue was full. The rebuild was stopped, and the existing network and processed outputs were not refreshed. Wait for the endpoint to recover or identify a suitable, permitted, reproducible source before retrying. Do not treat current closure scores as validated findings.
+
+## Provisional AADT comparison
+
+Run `python src/05_validate_aadt.py` to compare UDOT's 2023 AADT counts with modeled baseline worker volumes using the saved AADT workbook, route-measure snapshot, county boundary, and processed road outputs. Results are written to `data/processed/aadt_validation.csv` and `data/processed/aadt_validation_summary.json`; the summary records source hashes and method details.
+
+The current comparison produced 701 route sections intersecting the county. Spearman rank correlations were 0.639 (694 matched sections) at 15 m, 0.617 (696) at 30 m, and 0.601 (697) at 50 m. These are provisional screening results, not independent validation of closure criticality: AADT measures vehicles/day while the model measures workers, route and road-network dates differ, and spatial matching depends on tolerance. The route snapshot had measure-coverage gaps for 35 AADT rows whose route IDs matched; not all necessarily intersect the county. An earlier exploratory pass reported 717 candidate sections, which this reproducible stage does not reproduce; the earlier inclusion criteria were not retained, so use the generated summary for the current counts. A clean OSM rebuild and broader sensitivity analyses remain outstanding.
 
 ## Processed outputs
 
@@ -40,4 +46,4 @@ This analysis models Utah County's road network down to tertiary roads. Resident
 
 ## Status
 
-Demand aggregation, road-network construction, closure analysis, and the Streamlit map viewer are implemented. Validation against UDOT AADT and the sensitivity analysis in the design guide remain outstanding. Current processed results need a fresh endpoint-isolated rebuild before interpretation.
+Demand aggregation, road-network construction, closure analysis, the Streamlit map viewer, and a provisional UDOT AADT comparison are implemented. Broader sensitivity analyses remain outstanding. Current processed closure results need a fresh endpoint-isolated rebuild before interpretation.

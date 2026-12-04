@@ -1,0 +1,238 @@
+{
+  "status": "provisional",
+  "aadt_year": 2023,
+  "aadt_sheet": "UnroundedAADT2023",
+  "aadt_rows_in_workbook": 4567,
+  "station_sections_intersecting_county": 701,
+  "route_measure_failures": [
+    {
+      "station": "049-0350",
+      "route_id": "0073PM",
+      "reason": "Route M values do not cover interval 35.7001 to 36.1821"
+    },
+    {
+      "station": "039-0410",
+      "route_id": "0089PM",
+      "reason": "Route M values do not cover interval 294.994 to 313.5603"
+    },
+    {
+      "station": "011-0225",
+      "route_id": "0089PM",
+      "reason": "Route M values do not cover interval 395.5052 to 396.117"
+    },
+    {
+      "station": "005-0095",
+      "route_id": "0089PM",
+      "reason": "Route M values do not cover interval 458.3999 to 459.198"
+    },
+    {
+      "station": "051-0080",
+      "route_id": "0113PM",
+      "reason": "Route M values do not cover interval 6.628 to 7.1379"
+    },
+    {
+      "station": "035-0729",
+      "route_id": "0154PM",
+      "reason": "Route M values do not cover interval 23.719 to 24.2586"
+    },
+    {
+      "station": "049-3230",
+      "route_id": "0176PM",
+      "reason": "Route M values do not cover interval 0.0 to 2.5416"
+    },
+    {
+      "station": "035-1455",
+      "route_id": "0287PM",
+      "reason": "Route M values do not cover interval 0.0 to 0.509"
+    },
+    {
+      "station": "035-1500",
+      "route_id": "2030PM",
+      "reason": "Route M values do not cover interval 8.228 to 9.649"
+    },
+    {
+      "station": "035-1505",
+      "route_id": "2030PM",
+      "reason": "Route M values do not cover interval 9.649 to 11.0798"
+    },
+    {
+      "station": "035-1710",
+      "route_id": "2074PM",
+      "reason": "Route M values do not cover interval 4.415 to 5.5848"
+    },
+    {
+      "station": "035-2597",
+      "route_id": "2159PM",
+      "reason": "Route M values do not cover interval 2.1961 to 4.2863"
+    },
+    {
+      "station": "035-5530",
+      "route_id": "2205PM",
+      "reason": "Route M values do not cover interval 1.208 to 1.6945"
+    },
+    {
+      "station": "049-2445",
+      "route_id": "2849PM",
+      "reason": "Route M values do not cover interval 2.2986 to 2.5718"
+    },
+    {
+      "station": "049-2450",
+      "route_id": "2849PM",
+      "reason": "Route M values do not cover interval 4.9654 to 5.0813"
+    },
+    {
+      "station": "049-1058",
+      "route_id": "2878PM",
+      "reason": "Route M values do not cover interval 5.31 to 6.747"
+    },
+    {
+      "station": "049-2295",
+      "route_id": "2878PM",
+      "reason": "Route M values do not cover interval 6.747 to 7.0964"
+    },
+    {
+      "station": "049-2525",
+      "route_id": "2883PM",
+      "reason": "Route M values do not cover interval 7.4384 to 7.934"
+    },
+    {
+      "station": "049-2530",
+      "route_id": "2883PM",
+      "reason": "Route M values do not cover interval 7.934 to 9.0853"
+    },
+    {
+      "station": "049-2630",
+      "route_id": "2909PM",
+      "reason": "Route M values do not cover interval 0.0 to 0.8347"
+    },
+    {
+      "station": "049-2640",
+      "route_id": "2913PM",
+      "reason": "Route M values do not cover interval 0.3151 to 1.1837"
+    },
+    {
+      "station": "049-2875",
+      "route_id": "2963PM",
+      "reason": "Route M values do not cover interval 0.0 to 1.3107"
+    },
+    {
+      "station": "049-3330",
+      "route_id": "2979PM",
+      "reason": "Route M values do not cover interval 2.379 to 2.5509"
+    },
+    {
+      "station": "049-3310",
+      "route_id": "2998PM",
+      "reason": "Route M values do not cover interval 1.53 to 2.348"
+    },
+    {
+      "station": "049-3315",
+      "route_id": "2998PM",
+      "reason": "Route M values do not cover interval 2.348 to 2.7358"
+    },
+    {
+      "station": "",
+      "route_id": "3035PM",
+      "reason": "Route M values do not cover interval 2.6347 to 3.2758"
+    },
+    {
+      "station": "049-3090",
+      "route_id": "3039PM",
+      "reason": "Route M values do not cover interval 0.0 to 0.602"
+    },
+    {
+      "station": "049-3100",
+      "route_id": "3039PM",
+      "reason": "Route M values do not cover interval 1.681 to 2.8408"
+    },
+    {
+      "station": "049-1560",
+      "route_id": "3040PM",
+      "reason": "Route M values do not cover interval 3.269 to 4.2788"
+    },
+    {
+      "station": "049-3145",
+      "route_id": "3061PM",
+      "reason": "Route M values do not cover interval 0.958 to 1.6399"
+    },
+    {
+      "station": "049-3200",
+      "route_id": "3071PM",
+      "reason": "Route M values do not cover interval 2.082 to 2.4384"
+    },
+    {
+      "station": "051-0375",
+      "route_id": "3103PM",
+      "reason": "Route M values do not cover interval 1.047 to 1.5872"
+    },
+    {
+      "station": "051-0235",
+      "route_id": "3112PM",
+      "reason": "Route M values do not cover interval 2.0958 to 2.602"
+    },
+    {
+      "station": "051-0236",
+      "route_id": "3112PM",
+      "reason": "Route M values do not cover interval 2.602 to 3.0558"
+    },
+    {
+      "station": "051-0256",
+      "route_id": "3118PM",
+      "reason": "Route M values do not cover interval 4.8081 to 6.3746"
+    }
+  ],
+  "matching_method": "Interpolate UDOT route M-values between each station's begin/end milepoints, clip the section to the saved county boundary, buffer by the listed tolerance, and calculate the overlap-length-weighted mean baseline_volume of intersecting OSM segments. Compare ranks only.",
+  "correlations_by_tolerance_m": {
+    "15": {
+      "matched_station_sections": 694,
+      "eligible_station_sections": 701,
+      "spearman_rho": 0.6389006174884982,
+      "p_value": 7.070569162245564e-81
+    },
+    "30": {
+      "matched_station_sections": 696,
+      "eligible_station_sections": 701,
+      "spearman_rho": 0.616825320042813,
+      "p_value": 3.4254574058069557e-74
+    },
+    "50": {
+      "matched_station_sections": 697,
+      "eligible_station_sections": 701,
+      "spearman_rho": 0.6012210499195537,
+      "p_value": 1.0044663093281589e-69
+    }
+  },
+  "data_sources": {
+    "aadt_workbook": {
+      "path": "data\\raw\\udot_aadt_history_2023.xlsx",
+      "sheet": "UnroundedAADT2023",
+      "source": "https://drive.google.com/drive/folders/12viSRNxzX25uKvS2I1tO0m9-42dRkTZo",
+      "sha256": "72f62604582b8dd5081f51fc7f4345cbdb175922d703ed1c61a68ed89346e8ec"
+    },
+    "route_measure_snapshot": {
+      "path": "data\\raw\\udot_routes_alrs_county_bbox_2026-12-04.json",
+      "source": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0",
+      "sha256": "5c84d3656301f960966abbe9b303872a18bf6be64f3bdfe05dc89336ed9437cc"
+    },
+    "county_boundary": {
+      "path": "data\\raw\\utah_county_boundary_osm_2026-11-20.geojson",
+      "source": "OpenStreetMap geocoder snapshot, 2026-11-20",
+      "sha256": "41865373f906e48a9e95b81af532bd103bb80438a9baa7a238639d6d933be838"
+    },
+    "model_criticality": {
+      "path": "data\\processed\\edge_criticality.csv",
+      "sha256": "983a88ac4fc8fcc6fd56e0da7359ab8407deed3f78ac6df5da29554cf31b811b"
+    },
+    "model_geometry": {
+      "path": "data\\processed\\edge_geometry.geojson",
+      "sha256": "b22507a84ea43a7bb908661ae77061f2d0d9365af744ed50668c12a76847111f"
+    }
+  },
+  "limitations": [
+    "AADT is vehicles per day; modeled baseline_volume is workers using a segment on a typical weekday. Only rank correlation is interpreted, not magnitude agreement.",
+    "The route-measure service snapshot and OSM network are from different dates.",
+    "Current OSM network provenance has a documented mixed-endpoint cache caveat; a clean endpoint-isolated rebuild has not completed.",
+    "Spatial route matching is approximate and its tolerance affects which OSM segments are included.",
+    "This is a screening comparison, not independent validation of closure criticality or causal effects."
+  ]
+}

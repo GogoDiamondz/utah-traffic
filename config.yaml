@@ -4,7 +4,7 @@ lodes_year: 2023
 lodes_part: JT00
 lodes_description: All jobs, all earnings groups
 osm_download_date: 2026-11-20
-aadt_year: null
+aadt_year: 2023
 buffer_m: 3000
 gateway_grouping_m: 2000
 boundary_flag_m: 5000
@@ -33,4 +33,9 @@ paths:
   zone_snaps: data/interim/zone_snap_distances.csv
   checkpoints: data/interim/closure_checkpoints
   criticality_preview: data/interim/edge_criticality_preview.csv
+  aadt: data/raw/udot_aadt_history_2023.xlsx
+  aadt_routes: data/raw/udot_routes_alrs_county_bbox_2026-12-04.json
+  aadt_boundary: data/raw/utah_county_boundary_osm_2026-11-20.geojson
+  aadt_validation: data/processed/aadt_validation.csv
+  aadt_validation_summary: data/processed/aadt_validation_summary.json
 checkpoint_every_segments: 25
