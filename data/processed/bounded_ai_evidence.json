@@ -23,6 +23,11 @@
   "observable_trace": {
     "git_commits": [
       {
+        "commit": "45155d0853225fa744af76b1f7a342213af1b1bb",
+        "date": "2026-12-04",
+        "subject": "separate route selection weights from reported travel time"
+      },
+      {
         "commit": "a082cbe6c01c867b16e7f87ff10c95f5daca299a",
         "date": "2026-12-04",
         "subject": "document attempt at OSM refresh"
@@ -66,37 +71,13 @@
         "commit": "5e60ced8ef4662342b944736ca5172d0abe77c8c",
         "date": "2026-12-04",
         "subject": "gateway sensitivity analysis"
-      },
-      {
-        "commit": "1561258e93a450812c946cb6965ba3bf294b8dad",
-        "date": "2026-12-04",
-        "subject": "sensitivity analysis to check robustness"
       }
     ],
     "repository_status": [
       "M AGENTS.md",
       " M README.md",
-      " M data/processed/aadt_validation.csv",
-      " M data/processed/aadt_validation/model_added_person_minutes.png",
-      " M data/processed/aadt_validation_spot_check.csv",
-      " M data/processed/aadt_validation_summary.json",
-      " M data/processed/bounded_ai_evidence.json",
-      " M data/processed/edge_criticality.csv",
-      " M data/processed/gateway_grouping_sensitivity/radius_1000m.csv",
-      " M data/processed/gateway_grouping_sensitivity/radius_4000m.csv",
-      " M data/processed/gateway_grouping_sensitivity/summary.json",
-      " M data/processed/gateway_sensitivity/nearest_crossing.csv",
-      " M data/processed/gateway_sensitivity/summary.json",
-      " M data/processed/reproducibility_manifest.json",
-      " M data/processed/speed_sensitivity/minor_roads_20pct_faster.csv",
-      " M data/processed/speed_sensitivity/minor_roads_20pct_slower.csv",
-      " M data/processed/speed_sensitivity/summary.json",
-      " M data/processed/tie_sensitivity/perturbation_0.001s.csv",
-      " M data/processed/tie_sensitivity/perturbation_0.1s.csv",
-      " M data/processed/tie_sensitivity/summary.json",
-      " M src/04_build_criticality.py",
-      " M src/09_tie_sensitivity.py",
-      " M tests/test_criticality_routing.py"
+      " M src/12_refresh_network.py",
+      " M tests/test_refresh_network.py"
     ]
   },
   "evaluation_cases": [
@@ -148,5 +129,5 @@
     "The interface and skill versions are only partially observable from repository state.",
     "Red-team and evaluation records describe tests inspected or executed, not external transport validation."
   ],
-  "artifact_sha256": "b0973fba51d6c95409bed9910e656e7e75d13829b001b57443828695bc3f26b8"
+  "artifact_sha256": "6dce9f5b5c2a5114ab2edff1a309605ca6b740489a33c81aff7042b86f124c9c"
 }

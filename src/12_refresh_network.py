@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,6 +27,17 @@ LIVE_ARTIFACTS = (
     "data/processed/edge_geometry.geojson",
     "data/processed/edge_criticality.csv",
 )
+
+PROMOTION_TARGETS = {
+    "network.graphml": "data/interim/network.graphml",
+    "gateways.json": "data/interim/gateways.json",
+    "county_boundary.geojson": "data/interim/county_boundary.geojson",
+    "network_metadata.json": "data/interim/network_metadata.json",
+    "edge_geometry.geojson": "data/processed/edge_geometry.geojson",
+    "od_zones.csv": "data/interim/od_zones.csv",
+    "zone_snap_distances.csv": "data/interim/zone_snap_distances.csv",
+    "edge_criticality.csv": "data/processed/edge_criticality.csv",
+}
 
 
 def _run(command: list[str]) -> None:
@@ -101,24 +114,94 @@ def validate_stage(stage: Path) -> dict:
 
 
 def promote_stage(stage: Path) -> None:
-    live_targets = {
-        "network.graphml": ROOT / "data/interim/network.graphml",
-        "gateways.json": ROOT / "data/interim/gateways.json",
-        "county_boundary.geojson": ROOT / "data/interim/county_boundary.geojson",
-        "network_metadata.json": ROOT / "data/interim/network_metadata.json",
-        "edge_geometry.geojson": ROOT / "data/processed/edge_geometry.geojson",
-        "od_zones.csv": ROOT / "data/interim/od_zones.csv",
-        "zone_snap_distances.csv": ROOT / "data/interim/zone_snap_distances.csv",
-        "edge_criticality.csv": ROOT / "data/processed/edge_criticality.csv",
-    }
-    for name, target in live_targets.items():
-        source = stage / name
-        if not source.exists():
-            raise RuntimeError(f"Cannot promote missing staged artifact: {source}")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        temp = target.with_name(target.name + ".refreshing")
-        shutil.copy2(source, temp)
-        temp.replace(target)
+    missing = [name for name in PROMOTION_TARGETS if not (stage / name).is_file()]
+    if missing:
+        raise RuntimeError(f"Cannot promote missing staged artifacts: {missing}")
+
+    prepared = []
+    replaced = []
+    temporary_paths = set()
+    preserve_paths = set()
+
+    def copy_to_temporary(source: Path, target: Path, suffix: str) -> Path:
+        descriptor, temporary_name = tempfile.mkstemp(
+            prefix=f".{target.name}.",
+            suffix=suffix,
+            dir=target.parent,
+        )
+        os.close(descriptor)
+        temporary = Path(temporary_name)
+        temporary_paths.add(temporary)
+        shutil.copy2(source, temporary)
+        return temporary
+
+    try:
+        for name, relative_target in PROMOTION_TARGETS.items():
+            target = ROOT / relative_target
+            target.parent.mkdir(parents=True, exist_ok=True)
+            staged_copy = copy_to_temporary(stage / name, target, ".refreshing")
+            had_original = target.exists()
+            rollback_copy = (
+                copy_to_temporary(target, target, ".rollback")
+                if had_original
+                else None
+            )
+            prepared.append((target, staged_copy, rollback_copy, had_original))
+
+        for item in prepared:
+            target, staged_copy, rollback_copy, had_original = item
+            staged_copy.replace(target)
+            replaced.append(item)
+    except Exception as promotion_error:
+        rollback_errors = []
+        for target, _, rollback_copy, had_original in reversed(replaced):
+            try:
+                if had_original:
+                    rollback_copy.replace(target)
+                elif target.exists():
+                    target.unlink()
+            except OSError as rollback_error:
+                if rollback_copy is not None and rollback_copy.exists():
+                    preserve_paths.add(rollback_copy)
+                    rollback_errors.append(
+                        f"{target}: {rollback_error}; backup retained at {rollback_copy}"
+                    )
+                else:
+                    rollback_errors.append(f"{target}: {rollback_error}")
+
+        cleanup_errors = []
+        for temporary in temporary_paths - preserve_paths:
+            try:
+                if temporary.exists():
+                    temporary.unlink()
+            except OSError as cleanup_error:
+                cleanup_errors.append(f"{temporary}: {cleanup_error}")
+
+        details = []
+        if rollback_errors:
+            details.append(f"rollback failed for {rollback_errors}")
+        else:
+            details.append("all replaced live artifacts were restored")
+        if cleanup_errors:
+            details.append(f"temporary-file cleanup failed for {cleanup_errors}")
+        message = f"Staged refresh promotion failed; {'; '.join(details)}"
+        (stage / "status.json").write_text(
+            json.dumps({
+                "status": "promotion_failed",
+                "failed_at": datetime.now(timezone.utc).isoformat(),
+                "promoted": False,
+                "live_artifacts_restored": not rollback_errors,
+                "error": str(promotion_error),
+                "recovery_errors": rollback_errors + cleanup_errors,
+            }, indent=2),
+            encoding="utf-8",
+        )
+        raise RuntimeError(message) from promotion_error
+
+    for temporary in temporary_paths:
+        if temporary.exists():
+            temporary.unlink()
+
     (stage / "status.json").write_text(
         json.dumps({
             "status": "promoted",

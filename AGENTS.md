@@ -65,6 +65,7 @@ The final-semester project portfolio and defense is due Friday, December 11, 202
 - Current closure and AADT outputs have been regenerated using elapsed-time metric semantics; sensitivity outputs are being regenerated before their prior rank comparisons are reused.
 - A clean, endpoint-isolated OSM rebuild remains blocked by public Overpass capacity/queue errors. Do not retry repeatedly or change provenance without the student's approval and a reproducible permitted source.
 - A controlled refresh attempt was made on 2026-12-04. It used one staged Overpass attempt, failed with HTTP 502 capacity/queue-full, preserved live artifacts, and promoted no staged output.
+- Refresh promotion prepares all replacement files before updating live paths and attempts rollback if a later replacement fails; rollback failures are reported and recovery backups retained. This is not a filesystem-wide atomic switch.
 - Do not claim that AADT validates closure criticality. AADT comparison is a rank-level screening comparison using different units and source dates.
 - AADT work is complete only with the rank results, tolerance sensitivity, generated plots, and an explicit hand-review status. A deterministic spot-check CSV identifies candidates but does not prove hand verification.
 - The map/report surface should distinguish core segments from boundary-effect segments, surface saved evidence summaries, and preserve the mixed-provenance rebuild caveat.

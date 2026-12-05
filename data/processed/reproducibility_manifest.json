@@ -3,7 +3,7 @@
   "project": "Utah County Road Criticality",
   "generated_by": "src/10_build_manifest.py",
   "git": {
-    "commit": "a082cbe6c01c867b16e7f87ff10c95f5daca299a",
+    "commit": "45155d0853225fa744af76b1f7a342213af1b1bb",
     "branch": "main",
     "dirty": true
   },
@@ -104,14 +104,14 @@
     {
       "path": "AGENTS.md",
       "status": "present",
-      "sha256": "004cf23e4e55e2b010a4142982dedfdc0e4df019402d67014057e8780a8566eb",
-      "size_bytes": 9501
+      "sha256": "b58f149019ba89c389f37050e711b1c5155f5bc9ca8bb55624cb6eed0b2f69ce",
+      "size_bytes": 9739
     },
     {
       "path": "README.md",
       "status": "present",
-      "sha256": "bb2df9155f3a32a8f6f9a8949b45378a17d752691f6f083cc49407f8cb39b731",
-      "size_bytes": 14035
+      "sha256": "38879c54b7d07bf7a797706a0757ccd714a29db7528c63d0ee930f35ea9cc1c9",
+      "size_bytes": 14336
     },
     {
       "path": "app.py",
@@ -254,8 +254,8 @@
     {
       "path": "data/processed/bounded_ai_evidence.json",
       "status": "present",
-      "sha256": "63441872bbd1f24bcdb05e7091cf44de7f92ff728a9039bd853be8632f3d3450",
-      "size_bytes": 6021
+      "sha256": "cc0ba0d4c08ea404c8bde6c31078a9312662859c1df07c9c5bc5b10cf984a826",
+      "size_bytes": 4847
     }
   ],
   "limitations": [

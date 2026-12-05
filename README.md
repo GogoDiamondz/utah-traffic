@@ -119,7 +119,10 @@ python run_project.py refresh-osm
 
 The refresh script uses one Overpass attempt, preserves live backups under the staged refresh
 directory, rebuilds demand and criticality in staging, reruns AADT validation, and promotes
-validated artifacts only after all required stages complete.
+validated artifacts only after all required stages complete. Promotion prepares all replacement
+files before updating live paths and rolls back already-replaced files if a later replacement
+fails. This rollback protects against ordinary promotion errors but is not a filesystem-wide atomic
+switch; a rollback error is reported and recovery backups are retained.
 
 ## Bounded AI and revision evidence
 
