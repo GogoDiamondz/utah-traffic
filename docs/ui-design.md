@@ -47,7 +47,7 @@ Desktop layout:
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-On narrow screens, stack the controls, map, selected-segment details, and table vertically. Keep the disclaimer and model notes accessible below the map.
+On narrow screens, stack the controls, map, selected-segment details, and table vertically. Reflow summary metrics into wider rows rather than clipping labels or values, and allow explanatory text to wrap. Keep the disclaimer and model notes accessible below the map.
 
 ## Main components and behavior
 
@@ -73,6 +73,7 @@ Do not show a county-wide total as a sum of per-segment scores: the same commute
 
 - **Map color by:** `Added person-minutes` (default), `Stranded workers`, or `Baseline volume`.
 - **Road class:** multi-select using available `highway` values.
+- Show the complete active road-class names outside the compact multi-select chips so truncated chips do not hide filter state.
 - **Boundary roads:** include/exclude segments where `near_boundary` is true. Keep them included by default but visually flagged, consistent with the guide's intent to show them separately rather than headline them.
 - **Search:** match road `name`; provide a clear empty state if no road names match.
 - **Reset filters:** restore the default metric and full available result set.
@@ -88,6 +89,7 @@ Filters apply consistently to the map and ranked table. They must not silently c
 - Mark `near_boundary` segments with a distinct outline or pattern and explain the marker in the legend. Keep the edge-effect zone visible in the map key.
 - Hover/focus tooltip: road name (or “Unnamed segment”), road class, active metric and value, plus a boundary flag when applicable.
 - Click/tap a segment to select it, highlight it, and update the detail panel and ranked table selection.
+- Show a loading spinner while the map and selected-segment details are being rebuilt after filters or selection changes.
 - Provide standard zoom and pan controls, a reset-to-county-extent control, and a visible scale where supported.
 - Keep basemap attribution visible.
 
@@ -100,7 +102,7 @@ Show fields that are present in the analysis output:
 - Road `name` and `highway` class; use **Unnamed segment** when no name is available.
 - `added_person_minutes` — total added commute time across affected, reachable workers, per weekday, one way.
 - `stranded_workers` — workers whose modeled trip has no remaining path after closure.
-- `baseline_volume` — workers whose baseline route uses this segment.
+- `baseline_volume` — modeled workers whose baseline route uses this segment on a typical weekday; this is not AADT or vehicles per day.
 - `avg_delay_min` — average added minutes per affected, reachable worker.
 - `near_boundary` — a visible edge-effect warning when true.
 
@@ -111,6 +113,8 @@ Explain that stranded workers are counted separately and are not assigned an art
 Default sort: `added_person_minutes`, descending. Include columns for rank, road name, class, added person-minutes, stranded workers, baseline volume, and boundary flag. Support sorting and selecting a row to synchronize the map and detail panel. Allow download of the currently displayed rows as CSV if the app framework supports it.
 
 Boundary-flagged rows should be clearly labeled and easy to distinguish; do not silently exclude them from the analysis results.
+
+Use concise table labels and widths that keep common values readable. Make the full segment ID and values available in selected-segment details; do not rely on ellipses or hover-only text for critical information. Keep the table's fullscreen option available on narrow screens.
 
 ## Data contract for implementation
 

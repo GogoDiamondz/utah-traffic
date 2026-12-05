@@ -23,6 +23,11 @@
   "observable_trace": {
     "git_commits": [
       {
+        "commit": "ae55c4cbf764e8871ee31197e79a0c3e99ba9782",
+        "date": "2026-12-04",
+        "subject": "add cross-source AADT review workbook"
+      },
+      {
         "commit": "4ddc56697b99d65e1039df1619dc1facda1ac3dd",
         "date": "2026-12-04",
         "subject": "sanity check comparing AADT and OSM"
@@ -66,26 +71,14 @@
         "commit": "9abc65543ec392490a63eef6f9d86f451f3ccd7b",
         "date": "2026-12-04",
         "subject": "update agents with project description and added synthetic tests"
-      },
-      {
-        "commit": "0645acc8af48ba9b59925331dc89a2b28fb6192b",
-        "date": "2026-12-04",
-        "subject": "tie-break sensitivity check"
       }
     ],
     "repository_status": [
       "M README.md",
+      " M app.py",
       " M data/processed/bounded_ai_evidence.json",
       " M data/processed/reproducibility_manifest.json",
-      " M docs/artifact_registry.md",
-      " M src/10_build_manifest.py",
-      " M src/11_build_ai_evidence.py",
-      "?? data/processed/aadt_candidate_review.xlsx",
-      "?? data/processed/aadt_candidate_review_updated.xlsx",
-      "?? data/processed/~$aadt_candidate_review.xlsx",
-      "?? docs/aadt_candidate_review_guide.md",
-      "?? src/13_build_aadt_review_workbook.py",
-      "?? tests/test_aadt_review_workbook.py"
+      " M docs/ui-design.md"
     ]
   },
   "evaluation_cases": [
@@ -138,5 +131,5 @@
     "The interface and skill versions are only partially observable from repository state.",
     "Red-team and evaluation records describe tests inspected or executed, not external transport validation."
   ],
-  "artifact_sha256": "ebf0db04fcfced696e00d71e103c9267337f11450139b0e4a2372f65f4c18956"
+  "artifact_sha256": "bff3bb619235f3d2694111f7e89975a27fece9c4e6bf4587ae52d0a72d6b4f7f"
 }

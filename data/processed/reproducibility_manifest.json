@@ -3,7 +3,7 @@
   "project": "Utah County Road Criticality",
   "generated_by": "src/10_build_manifest.py",
   "git": {
-    "commit": "4ddc56697b99d65e1039df1619dc1facda1ac3dd",
+    "commit": "ae55c4cbf764e8871ee31197e79a0c3e99ba9782",
     "branch": "main",
     "dirty": true
   },
@@ -116,14 +116,14 @@
     {
       "path": "README.md",
       "status": "present",
-      "sha256": "3848939053b1f745239258561e3f6d9877f51707036a76fd67544190b78688ed",
-      "size_bytes": 15050
+      "sha256": "9d614b1f8d0897457c8ff0000b477a702c72e1dcc52018594c11b79b2cb01e23",
+      "size_bytes": 15858
     },
     {
       "path": "app.py",
       "status": "present",
-      "sha256": "7984b9f3adc81c6f38f2e53a0185a35230894d1329d670319ee750b9a7b68d5b",
-      "size_bytes": 15113
+      "sha256": "df1fdf47c8209d2851c3d0f67cb6ea380fa4c4302d7784b467ef4949ba80ca9e",
+      "size_bytes": 22095
     },
     {
       "path": "data/raw/utah_county_boundary_osm_2026-11-20.geojson",
@@ -272,8 +272,8 @@
     {
       "path": "data/processed/bounded_ai_evidence.json",
       "status": "present",
-      "sha256": "9147ec4d35b435a8315abd4180273db8ea01dc56ecc4de76c54a9bed8b06b6b5",
-      "size_bytes": 5332
+      "sha256": "d128efc8550792c7c87eb54088a3eecdd91337f232cee0d510fc78c9d461a2b5",
+      "size_bytes": 4953
     }
   ],
   "limitations": [

@@ -112,6 +112,10 @@ python run_project.py check
 python run_project.py app
 ```
 
+In the app, enter a full or partial road name in the sidebar and press **Search** or **Enter** to apply it. Search is submitted rather than applied on every keystroke so the map is not rebuilt while you type. Full names for the active road-class filters are listed below the multiselect.
+
+Click a road segment on the map or select its row in the ranked table to show its details and baseline volume. A loading spinner appears while the map and segment details update. The table uses concise column labels; select a row to see its complete values and segment ID, or use the table's fullscreen control on a narrow screen. The CSV download retains the segment ID. Baseline volume is the modeled number of workers whose baseline route uses that segment on a typical weekday; it is not AADT or vehicles per day.
+
 To make one controlled attempt to refresh the OSM road snapshot, stage and validate it before
 promotion:
 
