@@ -23,6 +23,16 @@
   "observable_trace": {
     "git_commits": [
       {
+        "commit": "a082cbe6c01c867b16e7f87ff10c95f5daca299a",
+        "date": "2026-12-04",
+        "subject": "document attempt at OSM refresh"
+      },
+      {
+        "commit": "5ff04a295a3e05400a46d29f995d9a4b233ddb75",
+        "date": "2026-12-04",
+        "subject": "technical documentation of ai usage"
+      },
+      {
         "commit": "bee105ccdd7264333aeddf2f93535b0d51e18fdc",
         "date": "2026-12-04",
         "subject": "reproducible-package phase"
@@ -61,29 +71,32 @@
         "commit": "1561258e93a450812c946cb6965ba3bf294b8dad",
         "date": "2026-12-04",
         "subject": "sensitivity analysis to check robustness"
-      },
-      {
-        "commit": "4cda67163c472ba3f468039d4bef57145e7c4e3e",
-        "date": "2026-12-04",
-        "subject": "add project requirements and UDOT and AADT comparison"
-      },
-      {
-        "commit": "245e4fa2aff1f1791dcb2af9b5e43eda7abb060d",
-        "date": "2026-11-20",
-        "subject": "Initialize Utah County road criticality project"
       }
     ],
     "repository_status": [
       "M AGENTS.md",
       " M README.md",
-      " M docs/artifact_registry.md",
-      " M run_project.py",
-      " M src/10_build_manifest.py",
-      "?? data/processed/bounded_ai_evidence.json",
-      "?? docs/bounded_ai_package.md",
-      "?? docs/feedback_revision_plan.md",
-      "?? src/11_build_ai_evidence.py",
-      "?? tests/test_ai_evidence.py"
+      " M data/processed/aadt_validation.csv",
+      " M data/processed/aadt_validation/model_added_person_minutes.png",
+      " M data/processed/aadt_validation_spot_check.csv",
+      " M data/processed/aadt_validation_summary.json",
+      " M data/processed/bounded_ai_evidence.json",
+      " M data/processed/edge_criticality.csv",
+      " M data/processed/gateway_grouping_sensitivity/radius_1000m.csv",
+      " M data/processed/gateway_grouping_sensitivity/radius_4000m.csv",
+      " M data/processed/gateway_grouping_sensitivity/summary.json",
+      " M data/processed/gateway_sensitivity/nearest_crossing.csv",
+      " M data/processed/gateway_sensitivity/summary.json",
+      " M data/processed/reproducibility_manifest.json",
+      " M data/processed/speed_sensitivity/minor_roads_20pct_faster.csv",
+      " M data/processed/speed_sensitivity/minor_roads_20pct_slower.csv",
+      " M data/processed/speed_sensitivity/summary.json",
+      " M data/processed/tie_sensitivity/perturbation_0.001s.csv",
+      " M data/processed/tie_sensitivity/perturbation_0.1s.csv",
+      " M data/processed/tie_sensitivity/summary.json",
+      " M src/04_build_criticality.py",
+      " M src/09_tie_sensitivity.py",
+      " M tests/test_criticality_routing.py"
     ]
   },
   "evaluation_cases": [
@@ -135,5 +148,5 @@
     "The interface and skill versions are only partially observable from repository state.",
     "Red-team and evaluation records describe tests inspected or executed, not external transport validation."
   ],
-  "artifact_sha256": "6c308b04795c76793e5487df8a685d1b0a1508f83c0195445ed99bd82f398042"
+  "artifact_sha256": "b0973fba51d6c95409bed9910e656e7e75d13829b001b57443828695bc3f26b8"
 }

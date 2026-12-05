@@ -55,11 +55,13 @@ The analysis reuses the saved network and demand intermediates, so its outputs r
 
 ## Tie-break sensitivity
 
-Run `python src/09_tie_sensitivity.py` to recompute all closures with deterministic segment-ID perturbations of 0.001 and 0.1 seconds, compared with the configured 0.01 seconds. The perturbation is added to `routing_weight`, which Dijkstra uses both to choose routes and calculate delay differences. It leaves saved `travel_time` attributes unchanged, but contributes to the modeled routing-cost objective and reported added-person-minutes. Use `--limit 20` only as a smoke test.
+Run `python src/09_tie_sensitivity.py` to recompute all closures with deterministic segment-ID perturbations of 0.001 and 0.1 seconds, compared with the configured 0.01 seconds. The perturbation is added to `routing_weight` for route selection only. Reported added-person-minute differences sum unperturbed `travel_time` attributes along the selected baseline and closure routes. Use `--limit 20` only as a smoke test.
 
-Added-person-minute ranks correlated 1.000 with the reference at 0.001 seconds and 0.9998 at 0.1 seconds; all 20 top-ranked segments remained in both scenarios. Stranded-worker rankings were unchanged. These results suggest ranking stability to the tested tie-break magnitudes, not certainty in near-equal route choices or model accuracy. Results are in `data/processed/tie_sensitivity/summary.json` and the per-scenario CSVs.
+Added-person-minute ranks correlated 1.000 with the reference at both 0.001 and 0.1 seconds; all 20 top-ranked segments remained in both scenarios. Stranded-worker rankings were unchanged. These results suggest ranking stability to the tested tie-break magnitudes, not certainty in near-equal route choices or model accuracy. Results are in `data/processed/tie_sensitivity/summary.json` and the per-scenario CSVs.
 
 This analysis also uses the saved network and demand intermediates and inherits their provenance limitations.
+
+Routing uses `routing_weight` to choose paths, but the reported delay now sums raw `travel_time` values along those selected paths. Closure deltas are bounded below by zero, matching the design guide's "closure never shortens a commute" sanity condition. This separates the tie-break perturbation from the reported time metric.
 
 ## Routing sanity checks
 

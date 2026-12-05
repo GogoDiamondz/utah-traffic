@@ -191,16 +191,18 @@ def _baseline_routes(demand_pairs, matrix, best, segment_metadata):
         origin = pair["origin"]
         target = pair["destination"]
         row = origin_rows[origin]
-        base_time = float(distances[row, target])
-        if not np.isfinite(base_time):
+        if not np.isfinite(distances[row, target]):
             raise ValueError(f"Baseline route is unreachable for OD pair {pair['home']} -> {pair['work']}")
+        base_time = 0.0
         path_segments = set()
         current = target
         while current != origin:
             previous = int(predecessors[row, current])
             if previous < 0:
                 raise RuntimeError(f"Broken predecessor chain for OD pair {pair['home']} -> {pair['work']}")
-            seg_id = best[(previous, current)][1]
+            edge_option = best[(previous, current)]
+            seg_id = edge_option[1]
+            base_time += edge_option[2]
             if seg_id is not None:
                 path_segments.add(seg_id)
             current = previous
@@ -214,6 +216,7 @@ def _run_closures(
     segment_ids,
     affected,
     matrix,
+    best,
     closure_arcs,
     segment_metadata,
     checkpoint_path,
@@ -250,14 +253,43 @@ def _run_closures(
                 changed,
                 directed=True,
                 indices=np.asarray(origins, dtype=np.int32),
+                return_predecessors=True,
             )
+            distances, predecessors = distances
             distances = np.atleast_2d(distances)
+            predecessors = np.atleast_2d(predecessors)
             origin_rows = {origin: row for row, origin in enumerate(origins)}
+            alternatives = {
+                position: alternative
+                for position, alternative in closure_arcs.get(seg_id, [])
+            }
             for _, origin, target, workers, baseline_time in affected[seg_id]:
-                closed_time = float(distances[origin_rows[origin], target])
-                if not np.isfinite(closed_time):
+                row = origin_rows[origin]
+                if not np.isfinite(distances[row, target]):
                     stranded_workers += workers
                     continue
+                closed_time = 0.0
+                current = target
+                while current != origin:
+                    previous = int(predecessors[row, current])
+                    if previous < 0:
+                        raise RuntimeError(
+                            f"Broken closure predecessor chain for origin {origin} "
+                            f"to destination {target} when closing {seg_id}"
+                        )
+                    edge_option = best[(previous, current)]
+                    position = int(matrix.indptr[previous] + np.searchsorted(
+                        matrix.indices[matrix.indptr[previous]:matrix.indptr[previous + 1]],
+                        current,
+                    ))
+                    if edge_option[1] == seg_id:
+                        edge_option = alternatives.get(position)
+                        if edge_option is None:
+                            raise RuntimeError(
+                                f"Closed segment {seg_id} remains on a closure route"
+                            )
+                    closed_time += edge_option[2]
+                    current = previous
                 reachable_workers += workers
                 added_person_minutes += max(0.0, closed_time - baseline_time) * workers / 60.0
         completed[seg_id] = {
@@ -355,6 +387,7 @@ def build_criticality(config_path: Path, limit: int | None = None) -> None:
         "boundary_flag_m": config.get("boundary_flag_m"),
         "tie_perturbation_seconds": config.get("tie_perturbation_seconds"),
         "round_trip_factor": config.get("round_trip_factor", 1),
+        "metric_semantics": "elapsed_travel_time_v1",
     }
     fingerprint = _file_fingerprint([graph_path, demand_path], settings)
     checkpoint_path = checkpoint_dir / f"closure_{fingerprint[:16]}.csv"
@@ -366,6 +399,7 @@ def build_criticality(config_path: Path, limit: int | None = None) -> None:
         segment_ids,
         affected,
         matrix,
+        best,
         closure_arcs,
         segment_metadata,
         checkpoint_path,
@@ -390,7 +424,9 @@ def build_criticality(config_path: Path, limit: int | None = None) -> None:
     if result.seg_id.duplicated().any() or set(result.seg_id.astype(str)) != geometry_ids:
         raise ValueError("Criticality and GeoJSON segment IDs do not match exactly")
     results_path.parent.mkdir(parents=True, exist_ok=True)
-    result.to_csv(results_path, index=False)
+    temporary_results_path = results_path.with_name(results_path.name + ".tmp")
+    result.to_csv(temporary_results_path, index=False)
+    temporary_results_path.replace(results_path)
     print(
         f"Wrote {len(result):,} segments to {results_path}; "
         f"nonzero added-time scores={(result.added_person_minutes > 0).sum():,}; "

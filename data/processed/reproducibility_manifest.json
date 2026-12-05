@@ -3,7 +3,7 @@
   "project": "Utah County Road Criticality",
   "generated_by": "src/10_build_manifest.py",
   "git": {
-    "commit": "bee105ccdd7264333aeddf2f93535b0d51e18fdc",
+    "commit": "a082cbe6c01c867b16e7f87ff10c95f5daca299a",
     "branch": "main",
     "dirty": true
   },
@@ -92,8 +92,8 @@
     {
       "path": "run_project.py",
       "status": "present",
-      "sha256": "75dc85219a5ab033977654ea73b6d198f926130cae2b5a4420da36cd19eef703",
-      "size_bytes": 1678
+      "sha256": "5884de4530b28da8a0287624b7e3291c23a8d7eb0e58681e426d1e512c86e562",
+      "size_bytes": 1962
     },
     {
       "path": "src/11_build_ai_evidence.py",
@@ -104,14 +104,14 @@
     {
       "path": "AGENTS.md",
       "status": "present",
-      "sha256": "5e02b16ae47ba9513669a35e84fe9d8576ec4e437563bfc16268a8e48d7d72c0",
-      "size_bytes": 8890
+      "sha256": "004cf23e4e55e2b010a4142982dedfdc0e4df019402d67014057e8780a8566eb",
+      "size_bytes": 9501
     },
     {
       "path": "README.md",
       "status": "present",
-      "sha256": "1441005e3340685029c655fb6bc65418e1a5197da14df35d784668b9c4e8e6cf",
-      "size_bytes": 13373
+      "sha256": "bb2df9155f3a32a8f6f9a8949b45378a17d752691f6f083cc49407f8cb39b731",
+      "size_bytes": 14035
     },
     {
       "path": "app.py",
@@ -188,50 +188,50 @@
     {
       "path": "data/processed/edge_criticality.csv",
       "status": "present",
-      "sha256": "983a88ac4fc8fcc6fd56e0da7359ab8407deed3f78ac6df5da29554cf31b811b",
-      "size_bytes": 379299
+      "sha256": "b1d284b6717fc99b5ddcb961483f909e9a5dcc2e063cbd25594dfa43fe7e4818",
+      "size_bytes": 379336
     },
     {
       "path": "data/processed/aadt_validation.csv",
       "status": "present",
-      "sha256": "1ca8b78d26651011f43c5869128464f784502fff6218126c3a4ead582f44850f",
-      "size_bytes": 147093
+      "sha256": "6a650e143889446079675dd3d85e9044a15275e13caf2d3c25a75872122663fd",
+      "size_bytes": 147103
     },
     {
       "path": "data/processed/aadt_validation_summary.json",
       "status": "present",
-      "sha256": "c3dd3f904cb79a0a7e158b226d802be2dc57e33bed3a1533c6c501b89d0b33d8",
-      "size_bytes": 10736
+      "sha256": "29b618c06f69967e44833f2a65de529f775d42a79a9963bfa691f8b4273568e8",
+      "size_bytes": 10734
     },
     {
       "path": "data/processed/aadt_validation_spot_check.csv",
       "status": "present",
-      "sha256": "8dff2ca194dcedb0e948915bc6d34e147a7a767bf27a963a7303a7c174f32132",
-      "size_bytes": 3040
+      "sha256": "dffe8fec0c9dc5adeb559e04d094398109cdeeea9fdafdacf604b3f402590507",
+      "size_bytes": 3044
     },
     {
       "path": "data/processed/speed_sensitivity/summary.json",
       "status": "present",
-      "sha256": "e21f5cdb98a8e6903e5ce11e16bd52a71a7f01e865b37f9eb5353e7d427d6b87",
+      "sha256": "fd09b404be4970abb0dafad9d4accd9706b6587188e0982052fc62cfbdbfac18",
       "size_bytes": 17898
     },
     {
       "path": "data/processed/gateway_sensitivity/summary.json",
       "status": "present",
-      "sha256": "4329b2d908d45933dece2892bf91f3f9d1be17ce9f951a566ca20014d60b6507",
+      "sha256": "ddf155a518f8c4b368bb8d256c9678712752456aeec6c9bf1647b5d7079a5443",
       "size_bytes": 12862
     },
     {
       "path": "data/processed/gateway_grouping_sensitivity/summary.json",
       "status": "present",
-      "sha256": "df35f6b3b83c0e782725894a6c0c51c89006f6b5988051322fdbd53b50269b04",
+      "sha256": "b16320349eb3693c64b211169d60e947c14874ffcb594712b935c20c087cd85b",
       "size_bytes": 27146
     },
     {
       "path": "data/processed/tie_sensitivity/summary.json",
       "status": "present",
-      "sha256": "ce4454163604d61e7c830c3621081a6c8bd501b92e07cbc55944d32a83b73718",
-      "size_bytes": 26132
+      "sha256": "1cefca9888542d6084698800925e13eb9f41e8c3d9e0195e0b84ae20c54d1cbf",
+      "size_bytes": 26082
     },
     {
       "path": "docs/artifact_registry.md",
@@ -254,8 +254,8 @@
     {
       "path": "data/processed/bounded_ai_evidence.json",
       "status": "present",
-      "sha256": "803e72e61a3ab86def1fd08a1101c94c25b589136604825a2cce5da1ea9a9bc1",
-      "size_bytes": 5103
+      "sha256": "63441872bbd1f24bcdb05e7091cf44de7f92ff728a9039bd853be8632f3d3450",
+      "size_bytes": 6021
     }
   ],
   "limitations": [

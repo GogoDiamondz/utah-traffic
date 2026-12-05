@@ -2,7 +2,7 @@
   "status": "provisional",
   "reference_tie_perturbation_seconds": 0.01,
   "method": "Keep the saved network topology, travel times, demand, and gateways fixed. Recompute routing weights using the same stable segment-ID hash and alternative perturbation magnitudes, then recompute all segment closures.",
-  "interpretation": "The perturbation is added to routing_weight, which Dijkstra uses both to choose routes and to calculate delay differences. It leaves the saved travel_time attributes unchanged, but contributes to the modeled routing-cost objective.",
+  "interpretation": "The perturbation is added to routing_weight for route selection. Reported added-person-minute differences sum the unperturbed travel_time attributes along the selected baseline and closure routes.",
   "inputs": {
     "graph": {
       "path": "data\\interim\\network.graphml",
@@ -26,7 +26,7 @@
     },
     "criticality": {
       "path": "data\\processed\\edge_criticality.csv",
-      "sha256": "983a88ac4fc8fcc6fd56e0da7359ab8407deed3f78ac6df5da29554cf31b811b"
+      "sha256": "b1d284b6717fc99b5ddcb961483f909e9a5dcc2e063cbd25594dfa43fe7e4818"
     }
   },
   "scenarios": {
@@ -39,7 +39,7 @@
       },
       "results": {
         "path": "data\\processed\\tie_sensitivity\\perturbation_0.001s.csv",
-        "sha256": "865a5efbfacd3fdf1057bb6d0097724c3e21302b363e2327e0d42120fa228816"
+        "sha256": "dab8281c4a60a050a822af660bd5df561bf50484ed116eefaace475c4e3c2cb5"
       },
       "metrics_vs_reference": {
         "baseline_volume": {
@@ -148,7 +148,7 @@
           ]
         },
         "added_person_minutes": {
-          "spearman_rank_correlation": 0.9999997383945188,
+          "spearman_rank_correlation": 1.0,
           "top_20_overlap_count": 20,
           "top_20_jaccard": 1.0,
           "reference_top_20_seg_ids": [
@@ -368,7 +368,7 @@
       },
       "results": {
         "path": "data\\processed\\tie_sensitivity\\perturbation_0.1s.csv",
-        "sha256": "755f59970a4cd9b16afba21e63cab81cb20ddd3f13fe701ff41d2e2b964672d1"
+        "sha256": "94f98081cfc33d12d8198e677933fff215758a9b428ce25648d643705d8b90d7"
       },
       "metrics_vs_reference": {
         "baseline_volume": {
@@ -477,7 +477,7 @@
           ]
         },
         "added_person_minutes": {
-          "spearman_rank_correlation": 0.9997753909170254,
+          "spearman_rank_correlation": 0.9999999440891748,
           "top_20_overlap_count": 20,
           "top_20_jaccard": 1.0,
           "reference_top_20_seg_ids": [

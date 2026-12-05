@@ -27,7 +27,7 @@
     },
     "criticality": {
       "path": "data\\processed\\edge_criticality.csv",
-      "sha256": "983a88ac4fc8fcc6fd56e0da7359ab8407deed3f78ac6df5da29554cf31b811b"
+      "sha256": "b1d284b6717fc99b5ddcb961483f909e9a5dcc2e063cbd25594dfa43fe7e4818"
     }
   },
   "scenarios": {
@@ -53,7 +53,7 @@
       },
       "results": {
         "path": "data\\processed\\gateway_grouping_sensitivity\\radius_1000m.csv",
-        "sha256": "43c056a383fca6f6761dd7e01a5b6d4ad3727805f765f1529c1c97b7dc8322f4"
+        "sha256": "500acd9ba4d8893c8fbb4f248118042e7ac05695124205c59e07c334bb67f4d8"
       },
       "metrics_vs_reference": {
         "baseline_volume": {
@@ -162,7 +162,7 @@
           ]
         },
         "added_person_minutes": {
-          "spearman_rank_correlation": 0.9949343862355625,
+          "spearman_rank_correlation": 0.9949343814715429,
           "top_20_overlap_count": 20,
           "top_20_jaccard": 1.0,
           "reference_top_20_seg_ids": [
@@ -395,7 +395,7 @@
       },
       "results": {
         "path": "data\\processed\\gateway_grouping_sensitivity\\radius_4000m.csv",
-        "sha256": "d7019ce5af00d6df886b97abd961a1b6f52d8cd0a788b48d723de705812a5477"
+        "sha256": "550bd1c8e3c066f755ae7ab47fed9a74391207c0f1d88c36f0974bd7d80681ad"
       },
       "metrics_vs_reference": {
         "baseline_volume": {
@@ -504,7 +504,7 @@
           ]
         },
         "added_person_minutes": {
-          "spearman_rank_correlation": 0.9884652616066278,
+          "spearman_rank_correlation": 0.9884687101877921,
           "top_20_overlap_count": 16,
           "top_20_jaccard": 0.6666666666666666,
           "reference_top_20_seg_ids": [

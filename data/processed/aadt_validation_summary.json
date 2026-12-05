@@ -191,8 +191,8 @@
       "criticality_vs_aadt": {
         "added_person_minutes": {
           "matched_station_sections": 694,
-          "spearman_rho": 0.5290731575403496,
-          "p_value": 2.5744879025735522e-51
+          "spearman_rho": 0.5290988681721955,
+          "p_value": 2.5409287099278535e-51
         },
         "stranded_workers": {
           "matched_station_sections": 694,
@@ -209,8 +209,8 @@
       "criticality_vs_aadt": {
         "added_person_minutes": {
           "matched_station_sections": 696,
-          "spearman_rho": 0.5022351284949197,
-          "p_value": 9.415315616449568e-46
+          "spearman_rho": 0.5022402585641201,
+          "p_value": 9.392732940314366e-46
         },
         "stranded_workers": {
           "matched_station_sections": 696,
@@ -227,8 +227,8 @@
       "criticality_vs_aadt": {
         "added_person_minutes": {
           "matched_station_sections": 697,
-          "spearman_rho": 0.4761251653718627,
-          "p_value": 1.0065739233368542e-40
+          "spearman_rho": 0.4761282337018743,
+          "p_value": 1.00524677678475e-40
         },
         "stranded_workers": {
           "matched_station_sections": 697,
@@ -247,7 +247,7 @@
     {
       "title": "AADT vs. modeled added person-minutes",
       "path": "data\\processed\\aadt_validation\\model_added_person_minutes.png",
-      "sha256": "44eecf4f88b4f01dc4191fe237c27649ce0dde3a3462a397f4b53efc10a2ff49"
+      "sha256": "83f2d1e0c93cba663ab19ce97de7f723401857af70816b5c47b5dd620fc8239e"
     },
     {
       "title": "AADT vs. modeled stranded workers",
@@ -257,7 +257,7 @@
   ],
   "manual_review_candidates": {
     "path": "data\\processed\\aadt_validation_spot_check.csv",
-    "sha256": "8dff2ca194dcedb0e948915bc6d34e147a7a767bf27a963a7303a7c174f32132",
+    "sha256": "dffe8fec0c9dc5adeb559e04d094398109cdeeea9fdafdacf604b3f402590507",
     "count": 20,
     "selection": "Largest absolute rank gaps between AADT and modeled baseline volume at the 30 m match tolerance.",
     "status": "candidate sections only; no hand verification performed"
@@ -281,7 +281,7 @@
     },
     "model_criticality": {
       "path": "data\\processed\\edge_criticality.csv",
-      "sha256": "983a88ac4fc8fcc6fd56e0da7359ab8407deed3f78ac6df5da29554cf31b811b"
+      "sha256": "b1d284b6717fc99b5ddcb961483f909e9a5dcc2e063cbd25594dfa43fe7e4818"
     },
     "model_geometry": {
       "path": "data\\processed\\edge_geometry.geojson",

@@ -14,14 +14,14 @@ CRITICALITY = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CRITICALITY)
 
 
-def _road(graph, start, end, seg_id, seconds, key=0):
+def _road(graph, start, end, seg_id, seconds, key=0, routing_weight=None):
     graph.add_edge(
         start,
         end,
         key=key,
         seg_id=seg_id,
         travel_time=seconds,
-        routing_weight=seconds,
+        routing_weight=seconds if routing_weight is None else routing_weight,
         name=seg_id,
         highway="primary",
         near_boundary=False,
@@ -53,6 +53,7 @@ def _sweep(graph, start, end, checkpoint_path, journeys=None):
         sorted(metadata),
         affected,
         matrix,
+        best,
         closure_arcs,
         metadata,
         checkpoint_path,
@@ -77,6 +78,20 @@ class CriticalityRoutingTests(unittest.TestCase):
         self.assertEqual(results["fast-1"]["stranded_workers"], 0)
         self.assertAlmostEqual(results["alt-1"]["baseline_volume"], 0)
         self.assertAlmostEqual(results["alt-1"]["added_person_minutes"], 0)
+
+    def test_tie_break_weight_does_not_contribute_to_reported_delay(self):
+        graph = nx.MultiDiGraph()
+        _road(graph, 1, 2, "baseline", 10, routing_weight=12)
+        _road(graph, 1, 3, "alternate-1", 7.5, routing_weight=8)
+        _road(graph, 3, 2, "alternate-2", 7.5, routing_weight=8)
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            results = _sweep(graph, 1, 2, Path(temp_dir) / "checkpoint.csv")
+
+        self.assertAlmostEqual(
+            results["baseline"]["added_person_minutes"],
+            100 * 5 / 60,
+        )
 
     def test_closure_counts_unreachable_workers_as_stranded(self):
         graph = nx.MultiDiGraph()
@@ -178,6 +193,7 @@ class CriticalityRoutingTests(unittest.TestCase):
                 sorted(metadata),
                 affected,
                 matrix,
+                best,
                 closure_arcs,
                 metadata,
                 Path(temp_dir) / "checkpoint.csv",

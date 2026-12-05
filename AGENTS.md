@@ -61,7 +61,8 @@ The final-semester project portfolio and defense is due Friday, December 11, 202
 
 - The routed-sanity suite covers the synthetic dead-end, parallel-alternative, nonnegative-delay, no-op baseline, rerouting, stranded-worker, and bidirectional-closure cases.
 - OSM `ref` tags identify I-15 segments among the highest-ranked saved results, but this is a snapshot check and not external validation.
-- The tie perturbation modifies `routing_weight`; Dijkstra uses that value for both route selection and modeled delay differences. Keep `travel_time` separate from the tie-break objective, and describe this limitation accurately.
+- The tie perturbation modifies `routing_weight` for route selection only. Reported delay metrics must sum unperturbed `travel_time` attributes along selected paths. A code change to metric semantics requires invalidating old closure checkpoints and regenerating dependent results.
+- Current closure and AADT outputs have been regenerated using elapsed-time metric semantics; sensitivity outputs are being regenerated before their prior rank comparisons are reused.
 - A clean, endpoint-isolated OSM rebuild remains blocked by public Overpass capacity/queue errors. Do not retry repeatedly or change provenance without the student's approval and a reproducible permitted source.
 - A controlled refresh attempt was made on 2026-12-04. It used one staged Overpass attempt, failed with HTTP 502 capacity/queue-full, preserved live artifacts, and promoted no staged output.
 - Do not claim that AADT validates closure criticality. AADT comparison is a rank-level screening comparison using different units and source dates.

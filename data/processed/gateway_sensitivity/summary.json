@@ -35,7 +35,7 @@
     },
     "criticality": {
       "path": "data\\processed\\edge_criticality.csv",
-      "sha256": "983a88ac4fc8fcc6fd56e0da7359ab8407deed3f78ac6df5da29554cf31b811b"
+      "sha256": "b1d284b6717fc99b5ddcb961483f909e9a5dcc2e063cbd25594dfa43fe7e4818"
     }
   },
   "alternative_gateway_representatives": {
@@ -44,7 +44,7 @@
   },
   "alternative_results": {
     "path": "data\\processed\\gateway_sensitivity\\nearest_crossing.csv",
-    "sha256": "66566f0f58a3d0805285c69cf074473acff282ed2563d9108a86ebbede639694"
+    "sha256": "cf9befb06521501194087393ea4891779ec0c42709f4341c0d9b1f57f56d21e3"
   },
   "metrics_vs_reference": {
     "baseline_volume": {
@@ -153,7 +153,7 @@
       ]
     },
     "added_person_minutes": {
-      "spearman_rank_correlation": 0.9999112458532919,
+      "spearman_rank_correlation": 0.9999116145152969,
       "top_20_overlap_count": 20,
       "top_20_jaccard": 1.0,
       "reference_top_20_seg_ids": [

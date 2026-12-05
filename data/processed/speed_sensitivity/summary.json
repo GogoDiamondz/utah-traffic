@@ -25,7 +25,7 @@
     },
     "reference_results": {
       "path": "data\\processed\\edge_criticality.csv",
-      "sha256": "983a88ac4fc8fcc6fd56e0da7359ab8407deed3f78ac6df5da29554cf31b811b"
+      "sha256": "b1d284b6717fc99b5ddcb961483f909e9a5dcc2e063cbd25594dfa43fe7e4818"
     },
     "config": {
       "path": "config.yaml",
@@ -51,13 +51,13 @@
       "changed_segment_count": 3477,
       "results": {
         "path": "data\\processed\\speed_sensitivity\\minor_roads_20pct_slower.csv",
-        "sha256": "3013eff61dc36a7b24c199df98c88ba14779b8f07ee57eaa3b90b3a0bc254f9f"
+        "sha256": "e2bb2ad01bb6b4342c71b2646a1b9ac288963c56b1f45844d0ccf3cff7dce67d"
       },
       "scenario_graph": {
         "sha256": "d806a001eb227d43811507475ea6962f663fbd2af804afe07d379678898505dd"
       },
       "added_person_minutes": {
-        "spearman_rank_correlation": 0.9714497320747101,
+        "spearman_rank_correlation": 0.9712278365330779,
         "top_20_overlap_count": 19,
         "top_20_jaccard": 0.9047619047619048,
         "reference_top_20_seg_ids": [
@@ -272,13 +272,13 @@
       "changed_segment_count": 3477,
       "results": {
         "path": "data\\processed\\speed_sensitivity\\minor_roads_20pct_faster.csv",
-        "sha256": "43dd286cf6d12d1a9cab365ef701c15c9f333d733c97d9533bd884113584af80"
+        "sha256": "fd8339b817e1b83c59b37e644b6a8d34c6a101e6e9730aa569dbc5c6bb2faa6b"
       },
       "scenario_graph": {
         "sha256": "d45355ff1e56c030b80c305862b5755b655b7790522f4c8362f0cc406c9b674e"
       },
       "added_person_minutes": {
-        "spearman_rank_correlation": 0.9690604600176467,
+        "spearman_rank_correlation": 0.9690192007298469,
         "top_20_overlap_count": 17,
         "top_20_jaccard": 0.7391304347826086,
         "reference_top_20_seg_ids": [
