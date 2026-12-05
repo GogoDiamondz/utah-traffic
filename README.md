@@ -27,7 +27,7 @@ The current comparison produced 701 route sections intersecting the county. Spea
 
 The validator also aggregates `added_person_minutes` and `stranded_workers` along each matched AADT section using the same overlap-length-weighted spatial method. In the saved snapshot, overlap-weighted added-person-minute ranks correlate with AADT at 0.529 at 15 m, 0.502 at 30 m, and 0.476 at 50 m (694, 696, and 697 matched sections). Stranded-worker ranks correlate weakly or negatively at -0.094, -0.077, and -0.067. These are descriptive rank comparisons, not validation of closure causality or of the current mixed-provenance network.
 
-Validation plots for baseline volume and criticality metrics are written under `data/processed/aadt_validation/`. A deterministic `data/processed/aadt_validation_spot_check.csv` lists 20 sections with the largest 30 m AADT-versus-baseline rank gaps for manual review. It is a candidate hand-review list, not evidence that such review has occurred.
+Validation plots for baseline volume and criticality metrics are written under `data/processed/aadt_validation/`. A deterministic `data/processed/aadt_validation_spot_check.csv` lists 20 sections with the largest 30 m AADT-versus-baseline rank gaps for manual review, including the route description from the saved UDOT route-measure snapshot for comparison with each AADT section description. It is a candidate hand-review list, not evidence that such review has occurred.
 
 ## Speed sensitivity
 

@@ -29,7 +29,8 @@ def _read_route_features(path: Path) -> dict[str, dict]:
         raise ValueError(f"Route snapshot must contain a feature list: {path}")
     routes = {}
     for feature in features:
-        route_id = str(feature.get("attributes", {}).get("ROUTE_ID", ""))
+        attributes = feature.get("attributes", {})
+        route_id = str(attributes.get("ROUTE_ID", ""))
         geometry = feature.get("geometry")
         if not route_id or not isinstance(geometry, dict) or not geometry.get("paths"):
             raise ValueError("Route snapshot has a feature missing ROUTE_ID or measured paths")
@@ -37,7 +38,10 @@ def _read_route_features(path: Path) -> dict[str, dict]:
             raise ValueError(f"Route snapshot contains duplicate route ID: {route_id}")
         if not geometry.get("hasM", False):
             raise ValueError(f"Route {route_id} does not contain M values")
-        routes[route_id] = geometry
+        routes[route_id] = {
+            "geometry": geometry,
+            "description": str(attributes.get("ROUTE_DESC", "")),
+        }
     return routes
 
 
@@ -184,6 +188,7 @@ def _build_spot_check_table(sections: gpd.GeoDataFrame, count: int = 20) -> pd.D
         [
             "station",
             "route_id",
+            "route_snapshot_description",
             "begin_milepoint",
             "end_milepoint",
             "description",
@@ -255,7 +260,9 @@ def validate_aadt(config_path: Path) -> None:
         if route is None:
             continue
         try:
-            section = _section_geometry(route, row.BeginPoint, row.EndPoint, county)
+            section = _section_geometry(
+                route["geometry"], row.BeginPoint, row.EndPoint, county
+            )
         except ValueError as exc:
             measure_failures.append({
                 "station": "" if pd.isna(row.STATION) else str(row.STATION),
@@ -268,6 +275,7 @@ def validate_aadt(config_path: Path) -> None:
         route_rows.append({
             "station": "" if pd.isna(row.STATION) else str(row.STATION),
             "route_id": route_id,
+            "route_snapshot_description": route["description"],
             "begin_milepoint": float(row.BeginPoint),
             "end_milepoint": float(row.EndPoint),
             "section_length_miles": float(row.Section_Length),
@@ -324,7 +332,8 @@ def validate_aadt(config_path: Path) -> None:
     summary_path.parent.mkdir(parents=True, exist_ok=True)
     output_columns = [
         "station", "route_id", "begin_milepoint", "end_milepoint",
-        "section_length_miles", "description", "aadt_vehicles_per_day",
+        "route_snapshot_description", "section_length_miles", "description",
+        "aadt_vehicles_per_day",
     ]
     for tolerance in TOLERANCES_M:
         output_columns.extend((

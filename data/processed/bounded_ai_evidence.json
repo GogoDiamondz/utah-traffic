@@ -23,6 +23,11 @@
   "observable_trace": {
     "git_commits": [
       {
+        "commit": "32b7f6f9414ce6ddca12c49a975a74f956ae9fca",
+        "date": "2026-12-04",
+        "subject": "rollback protection"
+      },
+      {
         "commit": "45155d0853225fa744af76b1f7a342213af1b1bb",
         "date": "2026-12-04",
         "subject": "separate route selection weights from reported travel time"
@@ -66,18 +71,15 @@
         "commit": "3c92cf705f0063ff98e193d9562f109f5e5f8743",
         "date": "2026-12-04",
         "subject": "sensitivity to grouping radius"
-      },
-      {
-        "commit": "5e60ced8ef4662342b944736ca5172d0abe77c8c",
-        "date": "2026-12-04",
-        "subject": "gateway sensitivity analysis"
       }
     ],
     "repository_status": [
-      "M AGENTS.md",
-      " M README.md",
-      " M src/12_refresh_network.py",
-      " M tests/test_refresh_network.py"
+      "M README.md",
+      " M data/processed/aadt_validation.csv",
+      " M data/processed/aadt_validation_spot_check.csv",
+      " M data/processed/aadt_validation_summary.json",
+      " M src/05_validate_aadt.py",
+      " M tests/test_aadt_validation.py"
     ]
   },
   "evaluation_cases": [
@@ -129,5 +131,5 @@
     "The interface and skill versions are only partially observable from repository state.",
     "Red-team and evaluation records describe tests inspected or executed, not external transport validation."
   ],
-  "artifact_sha256": "6dce9f5b5c2a5114ab2edff1a309605ca6b740489a33c81aff7042b86f124c9c"
+  "artifact_sha256": "465f4f32d10cf516e3adaa6dcd2d3bdd5305a010dbb01b533db7dff283fd1120"
 }

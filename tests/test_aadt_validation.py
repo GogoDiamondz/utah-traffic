@@ -18,6 +18,7 @@ class AADTValidationTests(unittest.TestCase):
             {
                 "station": ["a", "b", "c"],
                 "route_id": ["r1", "r1", "r2"],
+                "route_snapshot_description": ["Route 1", "Route 1", "Route 2"],
                 "begin_milepoint": [0.0, 1.0, 0.0],
                 "end_milepoint": [1.0, 2.0, 1.0],
                 "description": ["A", "B", "C"],
@@ -34,6 +35,7 @@ class AADTValidationTests(unittest.TestCase):
         result = VALIDATION._build_spot_check_table(sections, count=2)
 
         self.assertEqual(len(result), 2)
+        self.assertIn("route_snapshot_description", result.columns)
         self.assertIn("absolute_baseline_rank_gap", result.columns)
         self.assertTrue(
             result["absolute_baseline_rank_gap"].is_monotonic_decreasing

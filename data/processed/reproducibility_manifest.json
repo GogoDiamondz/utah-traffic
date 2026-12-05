@@ -3,7 +3,7 @@
   "project": "Utah County Road Criticality",
   "generated_by": "src/10_build_manifest.py",
   "git": {
-    "commit": "45155d0853225fa744af76b1f7a342213af1b1bb",
+    "commit": "32b7f6f9414ce6ddca12c49a975a74f956ae9fca",
     "branch": "main",
     "dirty": true
   },
@@ -110,8 +110,8 @@
     {
       "path": "README.md",
       "status": "present",
-      "sha256": "38879c54b7d07bf7a797706a0757ccd714a29db7528c63d0ee930f35ea9cc1c9",
-      "size_bytes": 14336
+      "sha256": "37b186399488a8dd598ce6a9518dbdba21bac0e85292f74966d8c4421ccdc8ea",
+      "size_bytes": 14462
     },
     {
       "path": "app.py",
@@ -194,20 +194,20 @@
     {
       "path": "data/processed/aadt_validation.csv",
       "status": "present",
-      "sha256": "6a650e143889446079675dd3d85e9044a15275e13caf2d3c25a75872122663fd",
-      "size_bytes": 147103
+      "sha256": "2a6b20b53dae0b0399586a11d20181172a8a064c37222440b0dab4c680556654",
+      "size_bytes": 274344
     },
     {
       "path": "data/processed/aadt_validation_summary.json",
       "status": "present",
-      "sha256": "29b618c06f69967e44833f2a65de529f775d42a79a9963bfa691f8b4273568e8",
+      "sha256": "0e2c8e0efd6226931af7325e69b951259ed4831d39b28620448c2224d402b713",
       "size_bytes": 10734
     },
     {
       "path": "data/processed/aadt_validation_spot_check.csv",
       "status": "present",
-      "sha256": "dffe8fec0c9dc5adeb559e04d094398109cdeeea9fdafdacf604b3f402590507",
-      "size_bytes": 3044
+      "sha256": "735ffcad2a050259cf4451e85d8eb969b308fb6caceef9d7d291653e7e917390",
+      "size_bytes": 5693
     },
     {
       "path": "data/processed/speed_sensitivity/summary.json",
@@ -254,8 +254,8 @@
     {
       "path": "data/processed/bounded_ai_evidence.json",
       "status": "present",
-      "sha256": "cc0ba0d4c08ea404c8bde6c31078a9312662859c1df07c9c5bc5b10cf984a826",
-      "size_bytes": 4847
+      "sha256": "0ba03e3d7d7e7b338de07f9f24369837bdcd06ebdd3ad08edc7877eb57162252",
+      "size_bytes": 4977
     }
   ],
   "limitations": [

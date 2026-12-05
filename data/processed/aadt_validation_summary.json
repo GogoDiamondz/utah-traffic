@@ -257,7 +257,7 @@
   ],
   "manual_review_candidates": {
     "path": "data\\processed\\aadt_validation_spot_check.csv",
-    "sha256": "dffe8fec0c9dc5adeb559e04d094398109cdeeea9fdafdacf604b3f402590507",
+    "sha256": "735ffcad2a050259cf4451e85d8eb969b308fb6caceef9d7d291653e7e917390",
     "count": 20,
     "selection": "Largest absolute rank gaps between AADT and modeled baseline volume at the 30 m match tolerance.",
     "status": "candidate sections only; no hand verification performed"
