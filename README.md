@@ -29,6 +29,8 @@ The validator also aggregates `added_person_minutes` and `stranded_workers` alon
 
 Validation plots for baseline volume and criticality metrics are written under `data/processed/aadt_validation/`. A deterministic `data/processed/aadt_validation_spot_check.csv` lists 20 sections with the largest 30 m AADT-versus-baseline rank gaps for manual review, including the route description from the saved UDOT route-measure snapshot for comparison with each AADT section description. It is a candidate hand-review list, not evidence that such review has occurred.
 
+Run `python src/13_build_aadt_review_workbook.py` to create `data/processed/aadt_candidate_review_updated.xlsx`. Its candidate sheet places AADT, UDOT route-snapshot, and nearby OSM road descriptions side by side, with a map link and blank review fields; a second sheet lists the matched OSM segments. The workbook notes that the candidates are still unverified because the clean OSM refresh was blocked. The map link opens current OpenStreetMap for orientation and may not match the saved network snapshot. Copy the workbook before regenerating it if you want to preserve review notes.
+
 ## Speed sensitivity
 
 Run `python src/06_sensitivity_analysis.py` to recompute all segment closures with assumed speeds for secondary, tertiary, and link roads set 20% lower and 20% higher than the configured values. Network topology, demand, gateways, and other settings are held fixed. The script compares added-person-minute and stranded-worker rankings with the current `edge_criticality.csv`, then writes per-scenario CSVs and a hash-bearing summary to `data/processed/speed_sensitivity/`. Use `--limit 20` only as a smoke test; limited previews are not full sensitivity results.

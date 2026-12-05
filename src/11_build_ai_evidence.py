@@ -97,6 +97,7 @@ def build_evidence(output_path: Path) -> dict:
         "regression_cases": [
             "tests/test_criticality_routing.py",
             "tests/test_aadt_validation.py",
+            "tests/test_aadt_review_workbook.py",
             "tests/test_reproducibility_manifest.py",
             "tests/test_run_project.py",
         ],

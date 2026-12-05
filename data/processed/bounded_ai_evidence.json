@@ -23,6 +23,11 @@
   "observable_trace": {
     "git_commits": [
       {
+        "commit": "4ddc56697b99d65e1039df1619dc1facda1ac3dd",
+        "date": "2026-12-04",
+        "subject": "sanity check comparing AADT and OSM"
+      },
+      {
         "commit": "32b7f6f9414ce6ddca12c49a975a74f956ae9fca",
         "date": "2026-12-04",
         "subject": "rollback protection"
@@ -66,20 +71,21 @@
         "commit": "0645acc8af48ba9b59925331dc89a2b28fb6192b",
         "date": "2026-12-04",
         "subject": "tie-break sensitivity check"
-      },
-      {
-        "commit": "3c92cf705f0063ff98e193d9562f109f5e5f8743",
-        "date": "2026-12-04",
-        "subject": "sensitivity to grouping radius"
       }
     ],
     "repository_status": [
       "M README.md",
-      " M data/processed/aadt_validation.csv",
-      " M data/processed/aadt_validation_spot_check.csv",
-      " M data/processed/aadt_validation_summary.json",
-      " M src/05_validate_aadt.py",
-      " M tests/test_aadt_validation.py"
+      " M data/processed/bounded_ai_evidence.json",
+      " M data/processed/reproducibility_manifest.json",
+      " M docs/artifact_registry.md",
+      " M src/10_build_manifest.py",
+      " M src/11_build_ai_evidence.py",
+      "?? data/processed/aadt_candidate_review.xlsx",
+      "?? data/processed/aadt_candidate_review_updated.xlsx",
+      "?? data/processed/~$aadt_candidate_review.xlsx",
+      "?? docs/aadt_candidate_review_guide.md",
+      "?? src/13_build_aadt_review_workbook.py",
+      "?? tests/test_aadt_review_workbook.py"
     ]
   },
   "evaluation_cases": [
@@ -117,6 +123,7 @@
   "regression_cases": [
     "tests/test_criticality_routing.py",
     "tests/test_aadt_validation.py",
+    "tests/test_aadt_review_workbook.py",
     "tests/test_reproducibility_manifest.py",
     "tests/test_run_project.py"
   ],
@@ -131,5 +138,5 @@
     "The interface and skill versions are only partially observable from repository state.",
     "Red-team and evaluation records describe tests inspected or executed, not external transport validation."
   ],
-  "artifact_sha256": "465f4f32d10cf516e3adaa6dcd2d3bdd5305a010dbb01b533db7dff283fd1120"
+  "artifact_sha256": "ebf0db04fcfced696e00d71e103c9267337f11450139b0e4a2372f65f4c18956"
 }
