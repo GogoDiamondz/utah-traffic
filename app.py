@@ -29,6 +29,7 @@ METRICS = {
     "Stranded workers": ("stranded_workers", "workers"),
     "Baseline volume": ("baseline_volume", "workers using segment"),
 }
+MAP_FEATURE_LIMIT = 200
 
 st.set_page_config(page_title="Utah County Road Criticality", page_icon="🛣️", layout="wide")
 st.title("Utah County Road Criticality")
@@ -134,7 +135,14 @@ else:
         mask &= df.name.fillna("").astype(str).str.contains(search, case=False, regex=False)
     view = df.loc[mask].sort_values("added_person_minutes", ascending=False, na_position="last").copy()
     visible_ids = set(view.seg_id)
-    features = [f for f in all_geo["features"] if str(f["properties"]["seg_id"]) in visible_ids]
+    map_view = view.sort_values(metric, ascending=False, na_position="last").head(
+        MAP_FEATURE_LIMIT
+    )
+    map_segment_ids = set(map_view.seg_id)
+    features = [
+        f for f in all_geo["features"]
+        if str(f["properties"]["seg_id"]) in map_segment_ids
+    ]
     if view.empty:
         st.info("No segments match these filters. Adjust the filters or reset them.")
     else:
@@ -192,7 +200,7 @@ else:
         segments_column.metric("Segments displayed", f"{len(view):,}")
 
         with st.spinner("Loading map and updating segment details..."):
-            values = view[metric].dropna()
+            values = map_view[metric].dropna()
             low, high = (float(values.min()), float(values.max())) if not values.empty else (0.0, 0.0)
             if high <= low:
                 high = low + 1
@@ -209,7 +217,7 @@ else:
             )
             center = [40.20, -111.70]
             fmap = folium.Map(location=center, zoom_start=9, tiles="OpenStreetMap", control_scale=True)
-            id_to_row = view.set_index("seg_id", drop=False)
+            id_to_row = map_view.set_index("seg_id", drop=False)
             for feature in features:
                 sid = str(feature["properties"]["seg_id"])
                 row = id_to_row.loc[sid]
@@ -228,6 +236,7 @@ else:
                 tooltip = (
                     f"{roadname} · {highway} · {display}"
                     + (" · Boundary effect zone" if is_boundary else "")
+                    + f" · Segment ID: {sid}"
                 )
                 popup_content = (
                     f"{roadname}<br>{highway}<br>{display}"
@@ -251,7 +260,7 @@ else:
                         )
                         if isinstance(value, str)
                     )
-                    for segment_id in visible_ids:
+                    for segment_id in map_segment_ids:
                         if segment_id in clicked_content:
                             st.session_state["selected_seg"] = segment_id
                             break
@@ -267,7 +276,23 @@ else:
                     ],
                     on_change=select_map_segment,
                 )
-                st.caption("Select a map line or ranked-table row to inspect it. Dashed red lines mark the 5 km boundary effect zone.")
+                map_caption = (
+                    f"Map shows the {len(map_view):,} highest-ranked segments by "
+                    f"{metric_label.lower()} from {len(view):,} matching rows. The ranked table "
+                    "retains all matches; search to narrow the map."
+                    if len(view) > len(map_view)
+                    else f"Map shows all {len(map_view):,} matching segments."
+                )
+                if selected_id and selected_id not in map_segment_ids:
+                    map_caption += (
+                        " The selected segment is outside this map subset; search its road "
+                        "name to include it."
+                    )
+                st.caption(
+                    map_caption
+                    + " Select a map line or ranked-table row to inspect it. "
+                    "Dashed red lines mark the 5 km boundary effect zone."
+                )
             with right:
                 st.subheader("Segment details")
                 if selected_id:

@@ -84,10 +84,11 @@ Filters apply consistently to the map and ranked table. They must not silently c
 
 - Center the initial view on Utah County and fit the modeled road geometry to the viewport.
 - Render modeled segments as selectable lines over a subdued basemap. Do not render ordinary local streets as if they were part of the modeled analysis.
+- To keep the interface responsive, cap the mapped features at the 200 highest-ranked matching segments for the active map metric while retaining all matching rows in the ranked table. Searching a road name should map every match when the result set is within the cap; explain when a selected table row is outside the mapped subset.
 - Color lines with a sequential scale for the active metric; include a labeled legend with units. Treat zero as a valid result, not missing data.
-- Make high-impact segments easier to find without hiding lower scores. Use a robust, documented scale (for example, quantile breaks) and show the actual selected segment value in the detail panel.
+- Make high-impact segments easy to find with the map's ranked-feature cap, while keeping lower-ranked results available in the table. Use a robust, documented scale (for example, quantile breaks) and show the actual selected segment value in the detail panel.
 - Mark `near_boundary` segments with a distinct outline or pattern and explain the marker in the legend. Keep the edge-effect zone visible in the map key.
-- Hover/focus tooltip: road name (or “Unnamed segment”), road class, active metric and value, plus a boundary flag when applicable.
+- Hover/focus tooltip: road name (or “Unnamed segment”), road class, active metric and value, segment ID, plus a boundary flag when applicable.
 - Click/tap a segment to select it, highlight it, and update the detail panel and ranked table selection.
 - Show a loading spinner while the map and selected-segment details are being rebuilt after filters or selection changes.
 - Provide standard zoom and pan controls, a reset-to-county-extent control, and a visible scale where supported.

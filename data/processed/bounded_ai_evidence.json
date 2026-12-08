@@ -23,6 +23,11 @@
   "observable_trace": {
     "git_commits": [
       {
+        "commit": "d7a72c3d82d3f6d1a096fcc3e99f3cfef5861581",
+        "date": "2026-12-04",
+        "subject": "improve accessibility"
+      },
+      {
         "commit": "ae55c4cbf764e8871ee31197e79a0c3e99ba9782",
         "date": "2026-12-04",
         "subject": "add cross-source AADT review workbook"
@@ -66,18 +71,12 @@
         "commit": "b5c0c5b5a67a4dad04f6a3437ce960e53095320a",
         "date": "2026-12-04",
         "subject": "AADT vs criticality tests"
-      },
-      {
-        "commit": "9abc65543ec392490a63eef6f9d86f451f3ccd7b",
-        "date": "2026-12-04",
-        "subject": "update agents with project description and added synthetic tests"
       }
     ],
     "repository_status": [
       "M README.md",
       " M app.py",
-      " M data/processed/bounded_ai_evidence.json",
-      " M data/processed/reproducibility_manifest.json",
+      " D data/processed/~$aadt_candidate_review.xlsx",
       " M docs/ui-design.md"
     ]
   },
@@ -131,5 +130,5 @@
     "The interface and skill versions are only partially observable from repository state.",
     "Red-team and evaluation records describe tests inspected or executed, not external transport validation."
   ],
-  "artifact_sha256": "bff3bb619235f3d2694111f7e89975a27fece9c4e6bf4587ae52d0a72d6b4f7f"
+  "artifact_sha256": "0937a7bde729bb832522e3d091d859c5a3da7befa662b19a9d372f40f57a9284"
 }
