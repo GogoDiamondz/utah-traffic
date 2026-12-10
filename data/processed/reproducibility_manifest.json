@@ -3,7 +3,7 @@
   "project": "Utah County Road Criticality",
   "generated_by": "src/10_build_manifest.py",
   "git": {
-    "commit": "d7a72c3d82d3f6d1a096fcc3e99f3cfef5861581",
+    "commit": "b14f5764557c8030781962c40bfb5c9da80f81e1",
     "branch": "main",
     "dirty": true
   },
@@ -116,8 +116,8 @@
     {
       "path": "README.md",
       "status": "present",
-      "sha256": "1cc9c7cd959e8d1d871856d85e2cf5fd7ea44b8a1cb620deac8f78b4edb685f7",
-      "size_bytes": 16244
+      "sha256": "329904324cfcc07a4317881dedc3a57fbb509042e265ba25de7f5548b57eed52",
+      "size_bytes": 16402
     },
     {
       "path": "app.py",
@@ -218,8 +218,8 @@
     {
       "path": "data/processed/aadt_candidate_review_updated.xlsx",
       "status": "present",
-      "sha256": "f70769a7ea86d90d507ddceeb28dea4bfd9a3a9688dcf4e60e1e298d790826c8",
-      "size_bytes": 22603
+      "sha256": "866435a87f6893db2d76f1847d23a65f8e4ef6a291498c6a6b64b857ecd42b57",
+      "size_bytes": 24017
     },
     {
       "path": "data/processed/speed_sensitivity/summary.json",
@@ -254,8 +254,8 @@
     {
       "path": "docs/aadt_candidate_review_guide.md",
       "status": "present",
-      "sha256": "6fc45a192099d2d9f42b5ab9c26867aedc8b2a70b7a7a9d23787ccd96e68bbd1",
-      "size_bytes": 4954
+      "sha256": "9b32fef1d5449aca430924ad2868c64d59145e17b04e3aee039a08e31203b49c",
+      "size_bytes": 5098
     },
     {
       "path": "docs/bounded_ai_package.md",

@@ -8,7 +8,7 @@ For a side-by-side view, open the [updated AADT candidate review workbook](../da
 
 ## Current verification status
 
-The candidate roads have **not** been verified against a current map. The clean OSM refresh attempt on 2026-12-04 stopped when Overpass returned HTTP 502 and reported that its request queue was full. The OSM labels shown here come from the saved project geometry; they are useful for comparison but do not resolve the network's provenance caveat. Map links require internet access. Leave review statuses blank or mark them `Unclear` until you can check the locations.
+An AI-assisted first-pass inspection of all 20 current OpenStreetMap map links was performed on 2026-12-09; provisional statuses and evidence notes are recorded in the workbook. This is not student verification or independent validation. The clean OSM refresh attempts on 2026-12-04 and 2026-12-07 stopped after Overpass returned HTTP 502 capacity errors and did not promote staged outputs. OSM labels in the workbook come from saved project geometry, while the map links show current data; the two may differ. Treat `Possible mismatch` rows as prompts for further checking and leave unresolved cases `Unclear`.
 
 AADT is vehicles per day, while the model counts workers using a road on a typical weekday. The model excludes local streets and some trips, including through trips. The values are not expected to match directly, and this comparison does not validate closure delays.
 
