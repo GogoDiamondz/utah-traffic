@@ -7,6 +7,7 @@ import streamlit as st
 import yaml
 import folium
 from streamlit_folium import st_folium
+import streamlit.components.v1 as components
 import branca.colormap as bcm
 
 ROOT = Path(__file__).resolve().parent
@@ -18,22 +19,17 @@ SPEED_SUMMARY_PATH = ROOT / "data/processed/speed_sensitivity/summary.json"
 GATEWAY_ASSIGNMENT_SUMMARY_PATH = ROOT / "data/processed/gateway_sensitivity/summary.json"
 GATEWAY_GROUPING_SUMMARY_PATH = ROOT / "data/processed/gateway_grouping_sensitivity/summary.json"
 TIE_SUMMARY_PATH = ROOT / "data/processed/tie_sensitivity/summary.json"
-DISCLAIMER = """**Study boundary and its limits.** This analysis models Utah County's road network down to tertiary roads (motorways, trunk, primary, secondary and tertiary roads, plus ramps and links). Residential and other local streets are excluded. Points where major roads cross the county line are treated as *gateway nodes*. Commuters who live or work outside the county are assigned to the gateway nearest their home or job tract's center, measured in a straight line, and trips with both ends outside the county are dropped as through traffic. As a result:
-
-- Roads near gateways may look more critical than they are, because all outside traffic is forced through one point. Results near the county edge should not be over-interpreted.
-- Nearest-gateway assignment is an approximation and may not match the route a real commuter would use.
-- Because local streets are excluded, some areas may appear cut off by a closure when a back street would in fact provide access. Results are most reliable for the major road system."""
 REQUIRED = {"seg_id", "baseline_volume", "added_person_minutes", "stranded_workers"}
 METRICS = {
-    "Added person-minutes": ("added_person_minutes", "person-minutes per weekday, one way"),
-    "Stranded workers": ("stranded_workers", "workers"),
-    "Baseline volume": ("baseline_volume", "workers using segment"),
+    "Added commute time": ("added_person_minutes", "person-minutes per weekday, one way"),
+    "Unable to reroute": ("stranded_workers", "workers"),
+    "Workers using this road": ("baseline_volume", "workers using this road"),
 }
 MAP_FEATURE_LIMIT = 200
 
-st.set_page_config(page_title="Utah County Road Criticality", page_icon="🛣️", layout="wide")
-st.title("Utah County Road Criticality")
-st.caption("Explore how a single road-segment closure may affect modeled weekday commutes.")
+st.set_page_config(page_title="Utah County Road Closure Demo", page_icon="🛣️", layout="wide")
+st.title("Utah County Road Closure Demo")
+st.caption("See which major roads could add the most commute time if closed.")
 
 try:
     config = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
@@ -80,7 +76,7 @@ else:
         st.error(f"Analysis output validation failed: {exc}")
         st.stop()
 
-    st.warning("Demonstration results: free-flow travel times and modeled gateways. The OSM cache may have reused data across Overpass endpoints. Isolate the endpoint and rebuild before treating scores as validated findings. A provisional AADT screening comparison and sensitivity analyses are available, but neither is independent validation.")
+    st.warning("Demonstration results only. Road travel times assume no traffic delays. The saved road network may combine data from different map servers and needs a clean rebuild. Traffic-count comparisons and assumption checks are available, but do not prove the scores are accurate.")
     with st.sidebar:
         st.header("Explore")
         if st.button("Reset filters", use_container_width=True):
@@ -96,29 +92,29 @@ else:
                 st.session_state.pop(key, None)
             st.rerun()
 
-        metric_label = st.selectbox("Map color by", list(METRICS), key="metric")
+        metric_label = st.selectbox("Color roads by", list(METRICS), key="metric")
         metric, units = METRICS[metric_label]
         st.caption(f"Map units: {units}.")
         class_values = sorted(df.highway.dropna().astype(str).unique())
         selected_classes = st.multiselect(
-            "Road class",
+            "Road type",
             class_values,
             default=class_values,
             key="classes",
         )
         st.caption(
-            "Active road classes: "
+            "Showing types: "
             + (", ".join(selected_classes) if selected_classes else "none")
         )
         include_boundary = st.checkbox(
-            "Include boundary roads",
+            "Include roads near county edge",
             value=True,
-            help="Boundary roads remain in the results and are flagged because gateway assumptions can affect their scores.",
+            help="Keep roads near the county edge in view. Their scores may be affected by how outside trips enter the model.",
             key="boundary",
         )
         with st.form("road_name_search"):
             search_query = st.text_input(
-                "Search road name",
+                "Find a road",
                 help="Enter all or part of a road name, then submit to apply the search.",
                 key="search_query",
             )
@@ -153,18 +149,21 @@ else:
                 .get("rows", [])
             )
             if selection and 0 <= selection[0] < len(view):
-                st.session_state["selected_seg"] = str(
-                    view.iloc[selection[0]].seg_id
-                )
+                new_selection = str(view.iloc[selection[0]].seg_id)
+                if new_selection != st.session_state.get("selected_seg"):
+                    st.session_state["selected_seg"] = new_selection
+                    st.session_state["scroll_to_segment_details"] = True
+            elif not selection:
+                st.session_state.pop("selected_seg", None)
 
         if st.session_state.get("selected_seg") not in visible_ids:
             st.session_state.pop("selected_seg", None)
         selected_id = st.session_state.get("selected_seg")
         top = view.iloc[0]
-        score_column, baseline_column = st.columns(2)
+        score_column, usual_route_column = st.columns(2)
         score_column.metric(
-            "Highest score (person-minutes)",
-            f"{top.added_person_minutes:,.1f}",
+            "Most extra commute time",
+            f"{top.added_person_minutes:,.1f} person-min",
         )
         top_name = (
             str(top.get("name"))
@@ -172,32 +171,29 @@ else:
             else "Unnamed segment"
         )
         score_column.caption(f"Highest-scoring road: {top_name}")
-        baseline_help = (
-            "Modeled workers whose baseline route uses this segment on a typical weekday. "
-            "This is not AADT or vehicles per day."
-        )
+        usual_route_help = "Workers whose usual modeled route uses this road before any closure. This is a worker count, not a traffic count."
         if selected_id:
             selected_row = view.loc[view.seg_id.eq(selected_id)].iloc[0]
-            baseline_column.metric(
-                "Baseline volume",
-                f"{selected_row.baseline_volume:,.0f} workers",
-                help=baseline_help,
+            usual_route_column.metric(
+                "Workers using selected road",
+                f"{selected_row.baseline_volume:,.0f}",
+                help=usual_route_help,
             )
         else:
-            baseline_column.metric(
-                "Baseline volume",
-                "Choose a segment",
-                help=baseline_help,
+            usual_route_column.metric(
+                "Workers using selected road",
+                "Choose a road",
+                help=usual_route_help,
             )
         stranded_column, segments_column = st.columns(2)
         stranded_column.metric(
-            "Stranded workers",
+            "Cannot reroute",
             f"{view.stranded_workers.sum():,.0f}",
         )
         stranded_column.caption(
-            "Workers can use multiple displayed segments; this is not a unique-worker total."
+            "Added across roads shown; one worker may be counted more than once."
         )
-        segments_column.metric("Segments displayed", f"{len(view):,}")
+        segments_column.metric("Roads in list", f"{len(view):,}")
 
         with st.spinner("Loading map and updating segment details..."):
             values = map_view[metric].dropna()
@@ -205,9 +201,9 @@ else:
             if high <= low:
                 high = low + 1
             legend_caption = {
-                "Added person-minutes": "Added person-minutes (weekday, one way)",
-                "Stranded workers": "Stranded workers",
-                "Baseline volume": "Baseline workers",
+                "Added commute time": "Extra commute time (person-minutes)",
+                "Unable to reroute": "Cannot reroute (workers)",
+                "Workers using this road": "Workers using this road",
             }[metric_label]
             scale = bcm.LinearColormap(
                 ["#e8f1f7", "#72a9c6", "#22577a", "#f08a4b"],
@@ -217,6 +213,20 @@ else:
             )
             center = [40.20, -111.70]
             fmap = folium.Map(location=center, zoom_start=9, tiles="OpenStreetMap", control_scale=True)
+            fmap.get_root().header.add_child(
+                folium.Element(
+                    "<style>"
+                    ".leaflet-tooltip.criticality-hover {"
+                    "width:320px !important; min-width:300px !important; "
+                    "max-width:330px !important; white-space:nowrap !important;}"
+                    ".criticality-hover {width:320px !important; min-width:300px !important; "
+                    "max-width:330px !important; white-space:nowrap !important;}"
+                    ".leaflet-tooltip.criticality-hover,"
+                    ".leaflet-tooltip.criticality-hover * "
+                    "{font-size:14px !important; line-height:1.25 !important;}"
+                    "</style>"
+                )
+            )
             id_to_row = map_view.set_index("seg_id", drop=False)
             for feature in features:
                 sid = str(feature["properties"]["seg_id"])
@@ -228,22 +238,42 @@ else:
                 roadname = str(row.get("name")) if pd.notna(row.get("name")) and row.get("name") else "Unnamed segment"
                 highway = str(row.highway) if pd.notna(row.highway) else "Not available"
                 display = f"{metric_label}: {val:,.2f} {units}" if pd.notna(val) else f"{metric_label}: Not available"
-                baseline_display = (
-                    f"{row.baseline_volume:,.0f} modeled workers on a typical weekday"
-                    if pd.notna(row.baseline_volume)
-                    else "Not available"
+                short_metric = {
+                    "Added commute time": "Extra time",
+                    "Unable to reroute": "No reroute",
+                    "Workers using this road": "Workers",
+                }[metric_label]
+                short_units = {
+                    "Added commute time": "person-min",
+                    "Unable to reroute": "workers",
+                    "Workers using this road": "workers",
+                }[metric_label]
+                compact_value = (
+                    f"{val:,.1f} {short_units}"
+                    if pd.notna(val)
+                    else "n/a"
                 )
                 tooltip = (
-                    f"{roadname} · {highway} · {display}"
-                    + (" · Boundary effect zone" if is_boundary else "")
-                    + f" · Segment ID: {sid}"
+                    f"{roadname}<br>{short_metric}: {compact_value}"
+                    + (" · EDGE" if is_boundary else "")
                 )
                 popup_content = (
-                    f"{roadname}<br>{highway}<br>{display}"
-                    f"<br>Baseline volume: {baseline_display}<br>Segment ID: {sid}"
+                    f"{roadname}<br>Road type: {highway}<br>{display}"
+                    + ("<br>Near county edge: scores may be less reliable" if is_boundary else "")
                 )
                 props["tooltip"] = tooltip
-                folium.GeoJson(feature, name=sid, tooltip=folium.GeoJsonTooltip(fields=["tooltip"], aliases=[""]),
+                folium.GeoJson(feature, name=sid, tooltip=folium.GeoJsonTooltip(
+                    fields=["tooltip"],
+                    aliases=[""],
+                    sticky=True,
+                    style=(
+                        "font-size: 14px; line-height: 1.25; padding: 4px 6px; "
+                        "width: 320px; min-width: 300px; max-width: 330px; "
+                        "white-space: nowrap; word-break: normal; overflow-wrap: normal;"
+                    ),
+                    class_name="criticality-hover",
+                    max_width=330,
+                ),
                     style_function=lambda _f, c=color, b=is_boundary, chosen=(sid == selected_id): {"color": "#111111" if chosen else ("#c33" if b else c), "weight": 6 if chosen else (5 if b else 3), "opacity": 0.95 if chosen or b else 0.82, "dashArray": "6 5" if b else None},
                     highlight_function=lambda _f: {"weight": 7, "color": "#111111"},
                     popup=folium.Popup(popup_content, max_width=320)).add_to(fmap)
@@ -277,52 +307,58 @@ else:
                     on_change=select_map_segment,
                 )
                 map_caption = (
-                    f"Map shows the {len(map_view):,} highest-ranked segments by "
-                    f"{metric_label.lower()} from {len(view):,} matching rows. The ranked table "
+                    f"Map shows up to {len(map_view):,} highest-impact roads by "
+                    f"{metric_label.lower()} from {len(view):,} matches. The list "
                     "retains all matches; search to narrow the map."
                     if len(view) > len(map_view)
-                    else f"Map shows all {len(map_view):,} matching segments."
+                    else f"Map shows all {len(map_view):,} matching roads."
                 )
                 if selected_id and selected_id not in map_segment_ids:
                     map_caption += (
-                        " The selected segment is outside this map subset; search its road "
-                        "name to include it."
+                        " The selected road is outside this map subset; search its name "
+                        "to include it."
                     )
                 st.caption(
                     map_caption
                     + " Select a map line or ranked-table row to inspect it. "
-                    "Dashed red lines mark the 5 km boundary effect zone."
+                    "Dashed red lines mark roads within 5 km of the county edge."
                 )
             with right:
-                st.subheader("Segment details")
+                st.subheader("Segment details", anchor="segment-details")
                 if selected_id:
                     row = view.loc[view.seg_id.eq(selected_id)].iloc[0]
                     road_name = row.get("name") if pd.notna(row.get("name")) and row.get("name") else "Unnamed segment"
-                    highway = row.get("highway") if pd.notna(row.get("highway")) else "Class unavailable"
+                    highway = row.get("highway") if pd.notna(row.get("highway")) else "Road type unavailable"
                     st.markdown(f"### {road_name}")
-                    st.markdown(f"**Road class:** {highway}")
-                    st.caption("Segment ID")
-                    st.code(str(row.seg_id), language=None, wrap_lines=True)
+                    st.markdown(f"**Road type:** {highway}")
                     for label, field, suffix in [
-                        ("Added commute time", "added_person_minutes", "person-minutes per weekday, one way"),
-                        ("Stranded workers", "stranded_workers", "workers"),
-                        ("Baseline volume", "baseline_volume", "workers"),
-                        ("Average delay", "avg_delay_min", "minutes per affected reachable worker"),
+                        ("Extra commute time", "added_person_minutes", "person-minutes per weekday"),
+                        ("Cannot reroute", "stranded_workers", "workers"),
+                        ("Workers whose usual route uses this road", "baseline_volume", "workers per weekday"),
+                        ("Average extra time", "avg_delay_min", "minutes per rerouted worker"),
                     ]:
                         value = row.get(field)
                         formatted_value = f"{value:,.2f} {suffix}" if pd.notna(value) else "Not available"
                         st.markdown(f"**{label}:** **{formatted_value}**")
                     boundary_status = (
-                        "Yes — interpret cautiously"
+                        "Yes — treat this score cautiously"
                         if str(row.get("near_boundary", "")).lower() in {"true", "1", "yes"}
                         else "No"
                     )
                     st.info(
-                        f"**Boundary effect zone:** {boundary_status}\n\n"
-                        "Stranded workers are counted separately and receive no artificial delay penalty."
+                        f"**Near the county edge:** {boundary_status}\n\n"
+                        "Some workers may have no modeled alternate route. They are counted here, not given an invented delay."
                     )
                 else:
-                    st.info("Select a segment from the ranked table below to inspect its modeled effects.")
+                    st.info("Choose a road on the map or in the list below to see its estimated effects.")
+                if st.session_state.pop("scroll_to_segment_details", False):
+                    components.html(
+                        """<script>
+                        window.parent.document.querySelector('h3#segment-details')
+                          ?.scrollIntoView({behavior: 'smooth', block: 'start'});
+                        </script>""",
+                        height=0,
+                    )
 
         st.subheader("Ranked segments")
         view.insert(0, "rank", range(1, len(view)+1))
@@ -356,29 +392,29 @@ else:
         table_column_config = {
             "rank": st.column_config.NumberColumn("Rank", width="small", format="%d"),
             "name": st.column_config.TextColumn("Road name", width="medium"),
-            "highway": st.column_config.TextColumn("Class", width="small"),
+            "highway": st.column_config.TextColumn("Road type", width="small"),
             "added_person_minutes": st.column_config.NumberColumn(
-                "Impact",
+                "Extra time",
                 width="small",
                 format="localized",
                 help="Added commute time across reachable workers, per weekday, one way.",
             ),
             "stranded_workers": st.column_config.NumberColumn(
-                "Stranded",
+                "Cannot reroute",
                 width="small",
                 format="localized",
                 help="Workers whose modeled trip has no remaining path after closure.",
             ),
             "baseline_volume": st.column_config.NumberColumn(
-                "Baseline",
+                "Usual-route workers",
                 width="small",
                 format="localized",
-                help="Modeled workers whose baseline route uses this segment on a typical weekday.",
+                help="Number of modeled workers whose usual route uses this road on a typical weekday.",
             ),
             "near_boundary": st.column_config.Column(
-                "Edge zone",
+                "Near edge",
                 width="small",
-                help="Whether this segment is in the 5 km boundary effect zone.",
+                help="Within 5 km of the county line. Gateway assumptions can affect scores here.",
             ),
         }
         top20 = view.head(20)
@@ -389,7 +425,7 @@ else:
             top20.near_boundary.fillna(False).astype(str).str.lower().isin(["true", "1", "yes"])
         ]
         if not top20_core.empty:
-            st.caption("Top 20 — core segments")
+            st.caption(f"Roads away from the county edge in the top 20 overall ({len(top20_core)})")
             st.dataframe(
                 top20_core[columns],
                 use_container_width=True,
@@ -397,7 +433,7 @@ else:
                 column_config=table_column_config,
             )
         if not top20_boundary.empty:
-            st.caption("Top 20 — boundary-effect segments shown separately")
+            st.caption(f"Roads near the county edge in the top 20 overall ({len(top20_boundary)}; use caution)")
             st.dataframe(
                 top20_boundary[columns],
                 use_container_width=True,
@@ -405,11 +441,9 @@ else:
                 column_config=table_column_config,
             )
         st.caption(
-            "Impact is added person-minutes per weekday, one way. Baseline is modeled workers "
-            "using the segment on their baseline route. Stranded counts workers with no remaining "
-            "path after closure. Edge zone marks the 5 km boundary area."
+            "Extra time adds up delays for workers who can still reach work. 'No alternate route' counts workers the model cannot reroute. Usual-route workers counts workers whose normal modeled trip uses that road. Roads near the county edge are flagged because outside trips are simplified."
         )
-        st.caption("Select a row to view its full details and segment ID. Use the table's fullscreen control on narrow screens.")
+        st.caption("Select a row for road details. Use the fullscreen control on narrow screens.")
         st.dataframe(
             view[columns],
             use_container_width=True,
@@ -421,41 +455,59 @@ else:
         )
         st.download_button("Download displayed rows as CSV", view[download_columns].to_csv(index=False), "displayed_segments.csv", "text/csv")
 
-st.subheader("What this does / does not mean")
-st.markdown("Scores represent modeled, one-way weekday commute effects for a single segment closure. Travel times are free-flow estimates; they do not model congestion, signals, or capacity. Results reflect modeled work trips and the modeled major-road network, not every trip or local street. A high score indicates limited modeled alternatives under these assumptions; it is not a real-time safety or closure prediction.")
-with st.expander("Evidence and sensitivity status"):
+st.subheader("How to read these results")
+st.markdown("Each score estimates what could happen if one road segment closed. The model uses work trips and assumes roads have no traffic delays. It leaves out traffic signals, road capacity, and neighborhood streets. A high score means the model found few alternate routes; it is not a real-time forecast.")
+with st.expander("Word guide"):
+    st.markdown(
+        "- **Extra commute time:** Minutes added across workers who can still reach work.\n"
+        "- **Person-minute:** One person delayed by one minute. For example, 10 people delayed 3 minutes add up to 30 person-minutes.\n"
+        "- **Cannot reroute:** Workers whose modeled trip has no alternate path after the road closes. They are counted separately, not assigned an invented delay.\n"
+        "- **Workers using this road:** Workers whose usual modeled route uses this road before a closure. This is a worker count, not a traffic count.\n"
+        "- **Near the county edge:** Within 5 km of the county line. The model's entry points for outside trips can make these scores less reliable.\n"
+        "- **Road type:** The broad OpenStreetMap category, such as motorway, primary, or secondary."
+    )
+with st.expander("Evidence and checks"):
     if AADT_SUMMARY_PATH.exists():
         try:
             aadt_summary = json.loads(AADT_SUMMARY_PATH.read_text(encoding="utf-8"))
-            st.write("**AADT screening (provisional):**")
+            st.write("**Traffic-count comparison (provisional):**")
             correlations = aadt_summary.get("correlations_by_tolerance_m", {})
             for tolerance in ("15", "30", "50"):
                 row = correlations.get(tolerance, {})
-                baseline = row.get("spearman_rho")
+                route_use = row.get("spearman_rho")
                 criticality = row.get("criticality_vs_aadt", {}).get("added_person_minutes", {}).get("spearman_rho")
                 st.write(
-                    f"- {tolerance} m: baseline volume rho={baseline:.3f}; "
-                    f"added-person-minute rho={criticality:.3f}"
-                    if isinstance(baseline, (int, float)) and isinstance(criticality, (int, float))
+                    f"- {tolerance} m map-matching distance: worker-count rank agreement={route_use:.3f}; "
+                    f"extra-time rank agreement={criticality:.3f}"
+                    if isinstance(route_use, (int, float)) and isinstance(criticality, (int, float))
                     else f"- {tolerance} m: correlation not available"
                 )
         except Exception as exc:
             st.warning(f"Could not read AADT summary: {exc}")
     else:
-        st.write("AADT summary not available.")
+        st.write("Traffic-count comparison not available.")
 
     sensitivity_summaries = (
-        ("Speed sensitivity", SPEED_SUMMARY_PATH),
-        ("Gateway assignment", GATEWAY_ASSIGNMENT_SUMMARY_PATH),
-        ("Gateway grouping radius", GATEWAY_GROUPING_SUMMARY_PATH),
-        ("Tie perturbation", TIE_SUMMARY_PATH),
+        ("Changing assumed road speeds", SPEED_SUMMARY_PATH),
+        ("Changing outside-trip entry points", GATEWAY_ASSIGNMENT_SUMMARY_PATH),
+        ("Changing how entry points are grouped", GATEWAY_GROUPING_SUMMARY_PATH),
+        ("Changing route tie-breaking", TIE_SUMMARY_PATH),
     )
-    st.write("**Sensitivity analyses:**")
+    st.write("**Checks with changed assumptions:**")
     for label, path in sensitivity_summaries:
         st.write(f"- {label}: {'available' if path.exists() else 'not available'}")
-    st.caption("These are assumption stress tests and rank comparisons, not evidence that the model is accurate.")
-with st.expander("Model assumptions"):
-    st.write(f"LODES year: {config.get('lodes_year')} · job part: {config.get('lodes_part')} ({config.get('lodes_description')})")
-    st.write(f"OSM download date: {config.get('osm_download_date') or 'Not recorded'} · AADT year: {config.get('aadt_year') or 'Not available'}")
+    st.caption("These checks compare selected assumptions and rankings. They do not show that the model is accurate.")
+with st.expander("Study area and important limits"):
+    st.markdown(
+        "The model includes major roads through tertiary roads, plus ramps and connecting links. It leaves out neighborhood streets. "
+        "Where a major road crosses the county line, the model uses a **gateway**: a map point where outside trips enter or leave. "
+        "Outside trips are assigned to the nearest gateway in a straight line; trips that start and end outside Utah County are dropped. "
+        "This can make roads near gateways look more important than they are, and the nearest gateway may not match a real driver's route. "
+        "Without neighborhood streets, the model may show a place as cut off even when a local road provides another way through. "
+        "Results are most useful for comparing the modeled major-road network."
+    )
+with st.expander("Data and speed details"):
+    st.write(f"Commute data: LODES {config.get('lodes_year')}, {config.get('lodes_description')}.")
+    st.write(f"Road map date: {config.get('osm_download_date') or 'Not recorded'}. Traffic-count year: {config.get('aadt_year') or 'Not available'}.")
+    st.write("Assumed speeds when the map has no speed limit:")
     st.json(config.get("speeds_mph", {}))
-st.markdown(DISCLAIMER)

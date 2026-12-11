@@ -1,4 +1,4 @@
-# Utah County Road Criticality
+# Utah County Road Closure Demo
 
 This project estimates how a single modeled road-segment closure could affect Utah County commute times. Install the pinned packages with `python -m pip install -r requirements.txt`, then run the pipeline from the project root:
 

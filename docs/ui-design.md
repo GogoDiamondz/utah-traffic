@@ -1,4 +1,4 @@
-# Utah County Road Criticality UI Design
+# Utah County Road Closure Demo UI Design
 
 ## Purpose
 
@@ -29,7 +29,7 @@ Desktop layout:
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────┐
-│ Utah County Road Criticality                 About model  Data status │
+│ Utah County Road Closure Demo                About model  Data status │
 │ Which modeled road segments matter most if closed?                    │
 ├─────────────────────────────────────────────────────────────────────┤
 │ [Added person-minutes] [Stranded workers] [Affected workers] [Top road]│
@@ -51,9 +51,13 @@ On narrow screens, stack the controls, map, selected-segment details, and table 
 
 ## Main components and behavior
 
+### Plain-language wording
+
+Use **workers using this road** in place of "baseline volume" in user-facing labels. Reserve "baseline" for formal model or rubric discussion so readers do not confuse a model's starting route with the course rubric's baseline. Define a person-minute as one person delayed by one minute, describe stranded workers as workers the model cannot reroute, and explain that a gateway is a map point where modeled trips enter or leave the county. Prefer "road type" and "near the county edge" to unexplained technical fields. Keep internal column names unchanged in the data contract.
+
 ### Header and status
 
-- Title: **Utah County Road Criticality**
+- Title: **Utah County Road Closure Demo**
 - Subtitle: **Explore how a single road-segment closure may affect modeled weekday commutes.**
 - Show a compact status such as **Results loaded** or **Analysis outputs not available**.
 - Include a visible link or expandable section for **How to read this map** and **Model assumptions**.
@@ -64,14 +68,14 @@ When valid analysis results are loaded, show:
 
 - Highest displayed `added_person_minutes` segment, with its road name if available.
 - Total `stranded_workers` across the displayed or selected scope; label the scope explicitly.
-- Number of workers using the selected or highlighted segment (`baseline_volume`).
+- Number of workers whose usual modeled route uses the selected segment (`baseline_volume`).
 - Number of segments in the current filtered view.
 
 Do not show a county-wide total as a sum of per-segment scores: the same commuter may use multiple segments, so such a sum is not a unique-commuter count. If the denominator or aggregation scope is unclear, omit the card rather than infer one.
 
 ### Controls
 
-- **Map color by:** `Added person-minutes` (default), `Stranded workers`, or `Baseline volume`.
+- **Color roads by:** `Added commute time` (default), `Unable to reroute`, or `Workers using this road`.
 - **Road class:** multi-select using available `highway` values.
 - Show the complete active road-class names outside the compact multi-select chips so truncated chips do not hide filter state.
 - **Boundary roads:** include/exclude segments where `near_boundary` is true. Keep them included by default but visually flagged, consistent with the guide's intent to show them separately rather than headline them.
@@ -103,7 +107,7 @@ Show fields that are present in the analysis output:
 - Road `name` and `highway` class; use **Unnamed segment** when no name is available.
 - `added_person_minutes` — total added commute time across affected, reachable workers, per weekday, one way.
 - `stranded_workers` — workers whose modeled trip has no remaining path after closure.
-- `baseline_volume` — modeled workers whose baseline route uses this segment on a typical weekday; this is not AADT or vehicles per day.
+- `baseline_volume` — modeled workers whose usual route uses this segment on a typical weekday; this is not a vehicle or traffic count.
 - `avg_delay_min` — average added minutes per affected, reachable worker.
 - `near_boundary` — a visible edge-effect warning when true.
 
@@ -111,7 +115,7 @@ Explain that stranded workers are counted separately and are not assigned an art
 
 ### Ranked segment table
 
-Default sort: `added_person_minutes`, descending. Include columns for rank, road name, class, added person-minutes, stranded workers, baseline volume, and boundary flag. Support sorting and selecting a row to synchronize the map and detail panel. Allow download of the currently displayed rows as CSV if the app framework supports it.
+Default sort: `added_person_minutes`, descending. Use concise columns for rank, road name, road type, extra time, cannot reroute, usual-route workers, and near-edge flag. Support sorting and selecting a row to synchronize the map and detail panel. Allow download of the currently displayed rows as CSV if the app framework supports it.
 
 Boundary-flagged rows should be clearly labeled and easy to distinguish; do not silently exclude them from the analysis results.
 
