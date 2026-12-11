@@ -260,6 +260,7 @@ else:
                 popup_content = (
                     f"{roadname}<br>Road type: {highway}<br>{display}"
                     + ("<br>Near county edge: scores may be less reliable" if is_boundary else "")
+                    + f"<br><small>Segment reference: {sid}</small>"
                 )
                 props["tooltip"] = tooltip
                 folium.GeoJson(feature, name=sid, tooltip=folium.GeoJsonTooltip(
@@ -282,6 +283,13 @@ else:
             with left:
                 def select_map_segment() -> None:
                     map_event = st.session_state.get("criticality_map", {})
+                    clicked_feature = map_event.get("last_active_drawing") or {}
+                    clicked_properties = clicked_feature.get("properties") or {}
+                    clicked_id = str(clicked_properties.get("seg_id", ""))
+                    if clicked_id in map_segment_ids:
+                        st.session_state["selected_seg"] = clicked_id
+                        return
+
                     clicked_content = " ".join(
                         value
                         for value in (
@@ -291,7 +299,7 @@ else:
                         if isinstance(value, str)
                     )
                     for segment_id in map_segment_ids:
-                        if segment_id in clicked_content:
+                        if f"Segment reference: {segment_id}" in clicked_content:
                             st.session_state["selected_seg"] = segment_id
                             break
 
@@ -303,6 +311,7 @@ else:
                     returned_objects=[
                         "last_object_clicked_tooltip",
                         "last_object_clicked_popup",
+                        "last_active_drawing",
                     ],
                     on_change=select_map_segment,
                 )

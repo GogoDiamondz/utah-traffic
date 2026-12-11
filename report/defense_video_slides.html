@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utah County Road Closure Demo - Video Slides</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f7fa;
+      --muted: #c4ced8;
+      --panel: #152537;
+      --accent: #f0ad4e;
+      --background: #0c1722;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font: 20px/1.5 "Segoe UI", Arial, sans-serif;
+    }
+
+    .deck {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: clamp(18px, 4vw, 56px);
+    }
+
+    .slide {
+      width: min(100%, 1120px);
+      min-height: min(68vh, 700px);
+      align-self: center;
+      justify-self: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(28px, 6vw, 76px);
+      border: 1px solid #294158;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #1a2c40, var(--panel));
+      box-shadow: 0 24px 70px #0005;
+    }
+
+    .kicker {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 930px;
+      margin: 0 0 30px;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1.08;
+    }
+
+    ul {
+      display: grid;
+      gap: 18px;
+      margin: 0;
+      padding-left: 1.2em;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.2vw, 1.55rem);
+    }
+
+    li::marker { color: var(--accent); }
+    strong { color: var(--ink); }
+
+    .footer {
+      width: min(100%, 1120px);
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .controls { display: flex; align-items: center; gap: 10px; }
+
+    button {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid #54708a;
+      border-radius: 10px;
+      background: #1a2c40;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover, button:focus-visible {
+      border-color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button:disabled { opacity: 0.45; cursor: default; }
+
+    .slide[hidden] { display: none; }
+
+    @media (max-width: 600px) {
+      body { font-size: 17px; }
+      .deck { padding: 14px; }
+      .slide { min-height: 75vh; padding: 28px 24px; }
+      .footer { font-size: 0.78rem; }
+    }
+
+    @media print {
+      :root { color-scheme: light; }
+      body { background: white; color: #172433; }
+      .deck { display: block; padding: 0; }
+      .slide, .slide[hidden] {
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+        break-after: page;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: white;
+        color: #172433;
+      }
+      .kicker { color: #8a5700; }
+      ul { color: #33475b; }
+      strong { color: #172433; }
+      .footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="Seven-slide video presentation">
+    <section class="slide" aria-labelledby="slide-title-1">
+      <p class="kicker">0:00-0:40 | Question, owner, affected party, boundary</p>
+      <h1 id="slide-title-1">What question does this demo answer?</h1>
+      <ul>
+        <li><strong>Question:</strong> Which modeled road segments add the most weekday commute time if closed?</li>
+        <li><strong>Scope:</strong> Selected Utah County roads and modeled work trips, not every road or trip.</li>
+        <li><strong>Possible owner:</strong> UDOT could be a theoretical decision owner, but this model is not reliable for real-life decisions as it stands.</li>
+      </ul>
+    </section>
+
+    <section class="slide" aria-labelledby="slide-title-2" hidden>
+      <p class="kicker">0:40-1:20 | Observation, provenance, semantics, representation</p>
+      <h1 id="slide-title-2">What data did I represent, and how?</h1>
+      <ul>
+        <li>Inputs include LODES work-trip flows, OSM-derived roads, and UDOT route/AADT data.</li>
+        <li>Trips become tract-to-tract demand; roads become a graph with estimated free-flow travel times.</li>
+        <li><strong>Units differ:</strong> AADT is vehicles/day; baseline volume is modeled workers on a typical weekday.</li>
+      </ul>
+    </section>
+
+    <section class="slide" aria-labelledby="slide-title-3" hidden>
+      <p class="kicker">1:20-2:10 | Central claim and uncertainty</p>
+      <h1 id="slide-title-3">What can I claim from the results?</h1>
+      <ul>
+        <li>The code estimates route changes for hypothetical, one-segment-at-a-time closures.</li>
+        <li>This is deterministic scenario analysis, not a trained prediction or real-time traffic forecast.</li>
+        <li>Results are provisional: network provenance, gateway assumptions, omitted local roads, and free-flow times limit them.</li>
+      </ul>
+    </section>
+
+    <section class="slide" aria-labelledby="slide-title-4" hidden>
+      <p class="kicker">2:10-3:00 | Causal question, simulation, alternatives, tradeoffs</p>
+      <h1 id="slide-title-4">What does the closure simulation test?</h1>
+      <ul>
+        <li>It asks: if one modeled segment were unavailable, how much time would be added to workers' commutes?</li>
+        <li>It reports added person-minutes and stranded workers; it does not prove real-world causal impacts.</li>
+        <li>Next options: keep it a demo, or first rebuild from a reproducible network source and seek stronger local evidence.</li>
+      </ul>
+    </section>
+
+    <section class="slide" aria-labelledby="slide-title-5" hidden>
+      <p class="kicker">3:00-3:50 | Bounded AI, authorization, evaluation</p>
+      <h1 id="slide-title-5">How was AI bounded and checked?</h1>
+      <ul>
+        <li>AI assisted with code, tests, technical notes, and a first-pass AADT map review; that review is not my verification.</li>
+        <li>I steered AI during UI design and used it to brainstorm database/data-source options; I chose the project datasets.</li>
+        <li>Small synthetic road examples check that closures use available alternate routes and report trips with no route as stranded.</li>
+      </ul>
+    </section>
+
+    <section class="slide" aria-labelledby="slide-title-6" hidden>
+      <p class="kicker">3:50-4:35 | Two-way trace and controlled failure</p>
+      <h1 id="slide-title-6">Can I trace results, and what happens on failure?</h1>
+      <ul>
+        <li>Each road has a stable ID linking its map shape to its model scores; the registry and manifest help trace the files behind them.</li>
+        <li>A staged OSM refresh received HTTP 502 from an overloaded Overpass service.</li>
+        <li>The refresh stopped before replacing current data; checks confirmed the saved live files were unchanged.</li>
+      </ul>
+    </section>
+
+    <section class="slide" aria-labelledby="slide-title-7" hidden>
+      <p class="kicker">4:35-5:00 | Supported status, limitation, revision trigger</p>
+      <h1 id="slide-title-7">What is supported, and what would change my conclusion?</h1>
+      <ul>
+        <li>Supported now: a tested code demonstration of closure scenarios under stated assumptions.</li>
+        <li>Not supported: validated predictions of actual commute delays or operational recommendations.</li>
+        <li>Demand and AADT inputs are from 2023 and may not reflect current travel patterns; revisit after a clean network rebuild or stronger conflicting evidence.</li>
+      </ul>
+    </section>
+
+    <nav class="footer" aria-label="Slide controls">
+      <span id="counter" aria-live="polite">Slide 1 of 7</span>
+      <span class="controls">
+        <button id="previous" type="button" aria-label="Previous slide" disabled>←</button>
+        <button id="next" type="button" aria-label="Next slide">→</button>
+      </span>
+    </nav>
+  </main>
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.getElementById("counter");
+      const previous = document.getElementById("previous");
+      const next = document.getElementById("next");
+      let current = 0;
+
+      function show(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, i) => { slide.hidden = i !== current; });
+        counter.textContent = `Slide ${current + 1} of ${slides.length}`;
+        previous.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+      }
+
+      previous.addEventListener("click", () => show(current - 1));
+      next.addEventListener("click", () => show(current + 1));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
+          event.preventDefault();
+          show(current + 1);
+        } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+          event.preventDefault();
+          show(current - 1);
+        } else if (event.key === "Home") {
+          show(0);
+        } else if (event.key === "End") {
+          show(slides.length - 1);
+        }
+      });
+    }());
+  </script>
+</body>
+</html>

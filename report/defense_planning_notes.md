@@ -26,6 +26,8 @@ These notes are an outline for the student's own five-minute video and 1,500–2
 
 Use the evidence column as a menu, not a requirement to show every artifact. Keep the distinction clear between student-reviewed conclusions and agent-generated code, tests, and notes. The project is a demonstration; that framing limits the claims but does not make data mismatches or unresolved evidence irrelevant.
 
+A concise, editable-in-source browser slide deck for this outline is available at [defense_video_slides.html](./defense_video_slides.html). Open it in a browser and use the arrow keys or on-screen controls; browser print can save it as a PDF.
+
 ## Written defense outline (1,500–2,000 words)
 
 Organize the defense around claims and evidence rather than a chronological project history. Allocate word counts after drafting so the total remains in range.
